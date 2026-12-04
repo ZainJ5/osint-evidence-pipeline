@@ -21,18 +21,26 @@ def pipeline(monkeypatch):
     repos = in_memory_repositories()
     blobs = InMemoryBlobStore()
     return PipelineRun(
-        repos, blobs, FakeHttpClient({}), FakeLLMProvider(),
-        in_memory_eraser(repos, blobs), HashingEmbedder(), RunConfig(min_interval_seconds=0.0),
+        repos,
+        blobs,
+        FakeHttpClient({}),
+        FakeLLMProvider(),
+        in_memory_eraser(repos, blobs),
+        HashingEmbedder(),
+        RunConfig(min_interval_seconds=0.0),
     )
 
 
-@pytest.mark.parametrize("cls, attr", [
-    (EvidenceNode, "evidence_nodes"),
-    (AccountLink, "source_accounts"),
-    (Claim, "claims"),
-    (Verdict, "verdicts"),
-    (ScoreReport, "score_reports"),
-])
+@pytest.mark.parametrize(
+    "cls, attr",
+    [
+        (EvidenceNode, "evidence_nodes"),
+        (AccountLink, "source_accounts"),
+        (Claim, "claims"),
+        (Verdict, "verdicts"),
+        (ScoreReport, "score_reports"),
+    ],
+)
 def test_repository_for_type_resolves_each_result_class(pipeline, cls, attr):
     assert pipeline._repository_for_type(cls) is getattr(pipeline.repos, attr)
 
