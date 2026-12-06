@@ -2,6 +2,7 @@
 
 import asyncio
 import random
+import statistics
 import time
 
 import pytest
@@ -17,6 +18,7 @@ LATENCY = 1.0  # seconds per call; pessimistic for the GitHub, Codeforces and Le
 COLLECTION_BUDGET = 300.0
 VECTORS, DIM, K = 10_000, 384, 10
 SEARCH_BUDGET_MS = 300.0
+SEARCH_RUNS = 20
 
 
 class VirtualClock:
@@ -82,6 +84,7 @@ async def test_fifty_repository_candidate_is_collected_within_five_minutes():
 
     assert result.failures == ()
     assert len(result.fetches) == 2 + 2 * REPOS + 3 + 1
+    print(f"{len(result.fetches)} fetches at {LATENCY:.0f} s each: {clock.now:.1f} s of virtual time")
     assert clock.now < COLLECTION_BUDGET
 
 
@@ -94,10 +97,12 @@ def test_top_k_search_over_ten_thousand_vectors_is_under_300_ms():
     query = [rng.uniform(-1.0, 1.0) for _ in range(DIM)]
 
     timings = []
-    for _ in range(5):
+    for _ in range(SEARCH_RUNS):
         started = time.perf_counter()
         hits = index.search(query, K)
         timings.append((time.perf_counter() - started) * 1000)
+    print(f"top-{K} over {VECTORS} vectors: median {statistics.median(timings):.1f} ms, max {max(timings):.1f} ms")
 
     assert len(hits) == K
-    assert max(timings) < SEARCH_BUDGET_MS  # the first search also builds the matrix
+    assert statistics.median(timings) < SEARCH_BUDGET_MS  # V&V plan pass criterion: median of 20 runs
+    assert max(timings) < SEARCH_BUDGET_MS  # stricter: the first search also builds the matrix
