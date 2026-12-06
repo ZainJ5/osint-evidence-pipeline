@@ -2,7 +2,6 @@
 
 import asyncio
 import random
-import statistics
 import time
 
 import pytest
@@ -101,4 +100,4 @@ def test_top_k_search_over_ten_thousand_vectors_is_under_300_ms():
         timings.append((time.perf_counter() - started) * 1000)
 
     assert len(hits) == K
-    assert statistics.median(timings) < SEARCH_BUDGET_MS
+    assert max(timings) < SEARCH_BUDGET_MS  # the first search also builds the matrix
