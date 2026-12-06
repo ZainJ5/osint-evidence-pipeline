@@ -115,6 +115,9 @@ ruff check pipeline tests && ruff format --check pipeline tests
 pylint pipeline
 ```
 
+`pytest tests/stress/test_nfr03_performance.py -s` prints the NFR-03 timings (collection of a 50-repository
+candidate, top-10 search over 10,000 vectors).
+
 CI (`.github/workflows/ci.yml`) runs all of this on every push and pull request, with PostgreSQL and MinIO containers,
 a 60 % coverage gate on `pipeline.core`, a dependency-direction check (core must not import adapters or interface)
 and secret scanning.
@@ -132,4 +135,7 @@ and secret scanning.
 
 - [docs/requirements.md](docs/requirements.md): FR, NFR and QR identifiers
 - [docs/milestone2/](docs/milestone2/): SE423 and SE431 Milestone 2 deliverables
+- [docs/milestone3/](docs/milestone3/): SE423 and SE431 Milestone 3 deliverables, including the
+  [demo script](docs/milestone3/demo.md)
+- [docs/records/](docs/records/): raw evidence behind the reports (tool output, coverage, performance, GQM data)
 - [docs/ai-usage-log.md](docs/ai-usage-log.md): AI usage log required by the course
