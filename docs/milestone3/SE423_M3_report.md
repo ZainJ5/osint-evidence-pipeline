@@ -139,20 +139,33 @@ broke persistence silently, and an unknown type raised a bare `KeyError`.
 ```python
 # Before
 def _repository_for(self, item) -> Repository:
-    names = {"EvidenceNode": "evidence_nodes", "AccountLink": "source_accounts", "Claim": "claims",
-             "Verdict": "verdicts", "ScoreReport": "score_reports"}
+    names = {
+        "EvidenceNode": "evidence_nodes",
+        "AccountLink": "source_accounts",
+        "Claim": "claims",
+        "Verdict": "verdicts",
+        "ScoreReport": "score_reports",
+    }
     return getattr(self._repos, names[type(item).__name__])
 
+
 # After: an explicit map keyed by the class, built once in __init__
-self._result_repos = {EvidenceNode: repos.evidence_nodes, AccountLink: repos.source_accounts,
-                      Claim: repos.claims, Verdict: repos.verdicts, ScoreReport: repos.score_reports}
+self._result_repos = {
+    EvidenceNode: repos.evidence_nodes,
+    AccountLink: repos.source_accounts,
+    Claim: repos.claims,
+    Verdict: repos.verdicts,
+    ScoreReport: repos.score_reports,
+}
+
 
 def _repository_for_type(self, cls: type) -> Repository:
     try:
         return self._result_repos[cls]
     except KeyError as exc:
-        raise PipelineError(f"no repository registered for {cls.__name__}", code="UNKNOWN_RESULT_TYPE",
-                            context={"type": cls.__name__}) from exc
+        raise PipelineError(
+            f"no repository registered for {cls.__name__}", code="UNKNOWN_RESULT_TYPE", context={"type": cls.__name__}
+        ) from exc
 ```
 
 **Behaviour kept.** `tests/unit/core/test_pipeline_repository_map.py` (new) plus the existing system and
@@ -189,12 +202,14 @@ system actually runs. `OfflineHttpClient` was not used anywhere.
 # Before (composition.py)
 try:
     from pipeline.adapters.rule_claims import RuleBasedClaimProvider
+
     return RuleBasedClaimProvider()
 except ImportError:
     return FakeLLMProvider()
 
 # After
 from pipeline.adapters.rule_claims import RuleBasedClaimProvider
+
 return RuleBasedClaimProvider()
 ```
 
