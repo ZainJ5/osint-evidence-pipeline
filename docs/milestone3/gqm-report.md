@@ -76,7 +76,7 @@ mean time-to-close is 0 days and says nothing. *Corrective action:* from M3 a de
 its pull request closes it by reference.
 
 **Q2.** Line and branch coverage are far above the 60 % gate, so coverage is no longer a useful signal of where tests
-are missing. The NFR-03 defect shows this. `vector_index.py` had 100 % coverage, yet search took 2.1 s against a
+are missing. The NFR-03 defect shows this. `vector_index.py` had 100 % coverage, yet search took a median of 1.8 s against a
 300 ms requirement, because no test measured it. *Lesson:* every non-functional requirement needs its own test.
 NFR-03 now has one (`tests/stress/test_nfr03_performance.py`).
 
