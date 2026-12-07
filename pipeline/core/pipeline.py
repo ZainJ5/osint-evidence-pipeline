@@ -17,7 +17,16 @@ from pipeline.core.intake import extract_links
 from pipeline.core.log import log_event
 from pipeline.core.matching.matcher import RequirementMatcher
 from pipeline.core.matching.normalizer import SkillNormalizer
-from pipeline.core.models import CandidateProfile, CandidateRecord, Claim, RunRecord, ScoreReport
+from pipeline.core.models import (  # S1: added AccountLink, EvidenceNode, Verdict
+    AccountLink,
+    CandidateProfile,
+    CandidateRecord,
+    Claim,
+    EvidenceNode,
+    RunRecord,
+    ScoreReport,
+    Verdict,
+)
 from pipeline.core.ports import BlobStore, CandidateEraser, Embedder, HttpClient, LLMProvider, Repository
 from pipeline.core.scoring.claims import ClaimExtractor
 from pipeline.core.scoring.rules import default_rules
@@ -120,6 +129,14 @@ class PipelineRun:
         self._claims = ClaimExtractor(llm)
         self._verifier = ClaimVerifier(default_rules(normalizer))
         self._calculator = ScoreCalculator(scoring or WeightedEvidenceScoring())
+        # S1: explicit type -> repository map, replaces the type-name string switch
+        self._result_repos = {
+            EvidenceNode: repos.evidence_nodes,
+            AccountLink: repos.source_accounts,
+            Claim: repos.claims,
+            Verdict: repos.verdicts,
+            ScoreReport: repos.score_reports,
+        }
 
     @property
     def repos(self) -> Repositories:
@@ -250,7 +267,7 @@ class PipelineRun:
         stages.done("score", total=report.total)
         if persist:
             for item in [*nodes, *profile.links, *claims, *verdicts, report]:
-                self._repository_for(item).add(item)
+                self._repository_for_type(type(item)).add(item)  # S1: lookup by class
         return report, nodes
 
     def _resolve(self, stages: _Stages, record: CandidateRecord, nodes: list) -> tuple[CandidateProfile, list]:
@@ -283,15 +300,15 @@ class PipelineRun:
                 log_event(log, "profile_skipped", logging.WARNING, run_id=run.id, source=snapshot.source, code=exc.code)
         return accounts
 
-    def _repository_for(self, item) -> Repository:
-        names = {
-            "EvidenceNode": "evidence_nodes",
-            "AccountLink": "source_accounts",
-            "Claim": "claims",
-            "Verdict": "verdicts",
-            "ScoreReport": "score_reports",
-        }
-        return getattr(self._repos, names[type(item).__name__])
+    def _repository_for_type(self, cls: type) -> Repository:  # S1: replaces _repository_for
+        try:
+            return self._result_repos[cls]
+        except KeyError as exc:
+            raise PipelineError(
+                f"no repository registered for {cls.__name__}",
+                code="UNKNOWN_RESULT_TYPE",
+                context={"type": cls.__name__},
+            ) from exc
 
 
 def _node_set(nodes) -> set:
