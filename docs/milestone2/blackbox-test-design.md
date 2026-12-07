@@ -103,7 +103,7 @@ LeetCode 1-30 of `[A-Za-z0-9_-]`. Zero handles is allowed.
 | BB-FR01-15 | FR-01 | EC-01-9, max+1 | 50 001 | rejected | CI::test_resume_length_max_plus_one_rejected | Pass |
 | BB-FR01-16 | FR-01 | EC-01-8, min-1 | `""` | rejected | CI::test_resume_empty_rejected | Pass |
 | BB-FR01-17..20 | FR-05 | max_retries -1/0/3/4 | RunConfig | -1, 4 rejected; 0, 3 accepted | CI::test_run_config_max_retries_boundaries | Pass (4) |
-| BB-FR01-21..24 | FR-09 | link_threshold -0.01/0/1/1.01 | RunConfig | outside [0,1] rejected | CI::test_run_config_link_threshold_boundaries | Pass (4) |
+| BB-FR01-21..24, 37 | FR-09 | link_threshold -0.01/0/0.01/1/1.01 | RunConfig | outside (0,1] rejected (0 rejected since M3, VV-AN-04; BB-FR01-37 = 0.01 added at M3) | CI::test_run_config_link_threshold_boundaries | Pass (5) |
 | BB-FR01-25 | FR-01 | Codeforces min-1 | `ab` | rejected `handles.codeforces` | bb/candidate::test_handle_rules_per_source | Pass |
 | BB-FR01-26 | FR-01 | Codeforces min | `abc` | accepted | bb/candidate::test_handle_rules_per_source | Pass |
 | BB-FR01-27 | FR-01 | Codeforces max | 24 chars | accepted | bb/candidate::test_handle_rules_per_source | Pass |
@@ -186,7 +186,7 @@ NFR-03 "<= 50 repos") has **no** check. The fields are declared `int` / `float`.
 
 | Field | Boundary values tested |
 |---|---|
-| link_threshold | -0.01, 0.0, 1.0, 1.01 (BB-FR01-21..24), NaN |
+| link_threshold | -0.01, 0.0, 0.01, 1.0, 1.01 (BB-FR01-21..24, 37), NaN; valid range (0, 1] since M3 (VV-AN-04) |
 | max_requests_per_source | 0, 1 |
 | min_interval_seconds | -0.01, 0.0, 2.0 |
 | max_retries | -1, 0, 3, 4 (BB-FR01-17..20), 1, 2, 2.5 |
@@ -619,7 +619,7 @@ removed and the tests now pass.
 | FR-01 | BB-FR01-25..36 | BB-FR01-01..16 |
 | FR-05 | BB-FR05-01..34 | BB-FR01-17..20, BB-FR05-R01..R11 |
 | FR-07 | BB-FR07-01..03 | - |
-| FR-09 | BB-FR09-01..10 | BB-FR01-21..24, BB-FR09-R01..R09 |
+| FR-09 | BB-FR09-01..10 | BB-FR01-21..24, BB-FR01-37 (M3), BB-FR09-R01..R09 |
 | FR-10 | BB-FR10-01..23 | BB-FR10-R01..R06 |
 | FR-12 | BB-FR12-01..16 | BB-FR12-R01..R12 |
 | FR-13 | BB-FR13-01..17 | BB-FR13-R01..R07 |
@@ -653,6 +653,7 @@ FR-05,BB-FR05-R01..R11,tests/unit/collection/test_collector_retry.py (see sectio
 FR-07,BB-FR07-01..02,tests/blackbox/test_bb_inputs.py::test_run_config_field_boundaries
 FR-07,BB-FR07-03,tests/blackbox/test_bb_inputs.py::test_run_config_non_integer_count_rejected
 FR-09,BB-FR01-21..24,tests/unit/collection/test_candidate_input.py::test_run_config_link_threshold_boundaries
+FR-09,BB-FR01-37,tests/unit/collection/test_candidate_input.py::test_run_config_link_threshold_boundaries
 FR-09,BB-FR09-01,tests/blackbox/test_bb_inputs.py::test_link_threshold_nan_rejected
 FR-09,BB-FR09-02..05,tests/blackbox/test_bb_identity.py::test_extreme_thresholds
 FR-09,BB-FR09-06..07,tests/blackbox/test_bb_identity.py::test_default_threshold_is_0_50
@@ -736,3 +737,9 @@ The referenced cases were run with an explicit node-id list; output in `docs/rec
 
 All six XFail results are `strict=True`: when a defect is fixed, the test will XPASS and fail the suite, which
 tells the team to remove the marker.
+
+**Re-executed at M3** on the final build: 175 of 175 items of the recorded run and 52 of 52 referenced cases passed,
+0 failed, 0 expected failures (the six M2 defects stay fixed). Changes to the design since M2: BB-NFR03-04..07
+(added with the BB-DEF-03 fix), BB-FR01-37 (new) and the expected result of BB-FR01-22 (`link_threshold = 0` is now
+rejected, decision VV-AN-04). Results: `docs/records/m3/blackbox-run.txt`, `docs/records/m3/blackbox-referenced-run.txt`
+and `docs/milestone3/test-execution-report.md`.
