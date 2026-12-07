@@ -82,6 +82,7 @@ async def test_ins06_replay_compares_components_not_only_the_total(system, candi
     pipeline, repos, _, _ = system
     report = await pipeline.execute(candidate, job)
     altered = dataclasses.replace(report, components=tuple(reversed(report.components)) + report.components[:1])
+    repos.score_reports.remove_where(run_id=report.run_id)  # stored reports are insert-only: replace it on purpose
     repos.score_reports.add(altered)  # same total, different explanation
 
     result = await pipeline.replay(report.run_id)
