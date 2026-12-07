@@ -132,6 +132,7 @@ class PipelineRun:
         self._claims = ClaimExtractor(llm)
         self._verifier = verifier or ClaimVerifier(default_rules(normalizer))
         self._calculator = ScoreCalculator(scoring or WeightedEvidenceScoring())
+        self._active: set[str] = set()  # runs executing or resuming in this process
         # Where each result type is stored; an unregistered type raises instead of being guessed from its name.
         self._result_repos = {
             EvidenceNode: repos.evidence_nodes,
@@ -169,6 +170,7 @@ class PipelineRun:
         self._repos.candidates.add(record)
         run = RunRecord(run_id or str(uuid.uuid4()), record.id, job.id, "running", _now(), config=asdict(self._config))
         self._repos.runs.add(run)
+        self._active.add(run.id)
         log_event(log, "run_started", run_id=run.id, candidate_id=record.id, sources=sorted(candidate.handles))
         stages = _Stages(run, observer)
         try:
@@ -178,19 +180,45 @@ class PipelineRun:
             stages.started("freeze")
             snapshots = {self._store.freeze(raw, run.id, record.id).id for raw in collected.fetches}
             stages.done("freeze", snapshots=len(snapshots))
-            report, _ = await self._analyse(stages, record, job, persist=True)
-        except PipelineError as exc:
-            self._fail(run, exc.code, exc.message)
+            # Collection is recorded before analysis, so a run stopped from here on can be resumed (QR-05).
+            run = RunRecord(**{**asdict(run), "failures": collected.failures, "collected_at": _now()})
+            self._repos.runs.add(run)
+            report, _ = await self._analyse(stages, record, job, persist=True, reuse_claims=False)
+        except Exception as exc:
+            self._record_failure(run, exc)
             raise
-        except Exception as exc:  # a bug, not a source failure: still never leave the run 'running' (INS-04)
-            self._fail(run, "UNEXPECTED_ERROR", type(exc).__name__)
+        finally:
+            self._active.discard(run.id)
+        return self._finish(run, report, "run_finished")
+
+    async def resume(self, run_id: str, observer: RunObserver | None = None) -> ScoreReport:
+        """Finish a run that stopped after its snapshots were frozen, from those snapshots only (QR-05).
+
+        Nothing is fetched: the stored snapshots and the recorded source failures stand for the collection stage.
+        Claims already stored for the run are reused, as a real LLM may answer differently.
+        """
+        run = self._repos.runs.get(run_id)
+        if run is None:
+            raise ValidationError("run not found", code="RUN_NOT_FOUND", context={"run_id": run_id})
+        if run_id in self._active:
+            raise ValidationError("run is still in progress", code="RUN_IN_PROGRESS", context={"run_id": run_id})
+        if run.status not in ("running", "failed") or run.collected_at is None:
+            raise ValidationError(
+                "only a run stopped after its snapshots were frozen can be resumed",
+                code="RUN_NOT_RESUMABLE",
+                context={"run_id": run_id, "status": run.status},
+            )
+        record = self._repos.candidates.get(run.candidate_id)
+        job = self._repos.job_requirements.get(run.job_id)
+        self._active.add(run_id)
+        try:
+            report, _ = await self._analyse(_Stages(run, observer), record, job, persist=True, reuse_claims=True)
+        except Exception as exc:
+            self._record_failure(run, exc)
             raise
-        status = "partial" if collected.partial else "done"
-        self._repos.runs.add(
-            RunRecord(**{**asdict(run), "status": status, "finished_at": _now(), "failures": collected.failures})
-        )
-        log_event(log, "run_finished", run_id=run.id, status=status, total=report.total)
-        return report
+        finally:
+            self._active.discard(run_id)
+        return self._finish(run, report, "run_resumed")
 
     async def replay(self, run_id: str) -> ReplayResult:
         """Recompute a finished run from its stored snapshots only; nothing is fetched or written (FR-14)."""
@@ -199,7 +227,7 @@ class PipelineRun:
             raise ValidationError("run not found or not finished", code="RUN_NOT_FOUND", context={"run_id": run_id})
         record = self._repos.candidates.get(run.candidate_id)
         job = self._repos.job_requirements.get(run.job_id)
-        report, replayed_nodes = await self._analyse(_Stages(run, None), record, job, persist=False)
+        report, replayed_nodes = await self._analyse(_Stages(run, None), record, job, persist=False, reuse_claims=True)
         stored_nodes = self._repos.evidence_nodes.list_by(run_id=run_id)
         original = self._repos.score_reports.get(run_id)
         result = ReplayResult(
@@ -246,11 +274,24 @@ class PipelineRun:
                 "job id is already used for different requirements", code="JOB_CONFLICT", context={"job_id": job.id}
             )
 
-    def _fail(self, run: RunRecord, code: str, error: str) -> None:
+    def _finish(self, run: RunRecord, report: ScoreReport, event: str) -> ScoreReport:
+        status = "partial" if run.failures else "done"
+        self._repos.runs.add(RunRecord(**{**asdict(run), "status": status, "finished_at": _now()}))
+        log_event(log, event, run_id=run.id, status=status, total=report.total)
+        return report
+
+    def _record_failure(self, run: RunRecord, exc: Exception) -> None:
+        """A failed stage, or a bug, still never leaves the run 'running' (INS-04)."""
+        if isinstance(exc, PipelineError):
+            code, error = exc.code, exc.message
+        else:
+            code, error = "UNEXPECTED_ERROR", type(exc).__name__
         self._repos.runs.add(RunRecord(**{**asdict(run), "status": "failed", "finished_at": _now()}))
         log_event(log, "run_failed", logging.ERROR, run_id=run.id, code=code, error=error)
 
-    async def _analyse(self, stages: _Stages, record, job, persist: bool) -> tuple[ScoreReport, list]:
+    async def _analyse(
+        self, stages: _Stages, record, job, *, persist: bool, reuse_claims: bool
+    ) -> tuple[ScoreReport, list]:
         """Extract, resolve, match, verify and score. Returns the report and every extracted node."""
         run = stages.run
         stages.started("extract")
@@ -261,7 +302,7 @@ class PipelineRun:
         match = self._matcher.match(job, evidence)
         stages.done("match", coverage=match.coverage)
         stages.started("verify")
-        claims = await asyncio.to_thread(self._claims_for, record, not persist)  # an LLM call blocks
+        claims = await asyncio.to_thread(self._claims_for, record, reuse_claims)  # an LLM call blocks
         verdicts = self._verifier.verify_all(claims, evidence, run.id)
         stages.done("verify", claims=len(claims))
         stages.started("score")
@@ -287,7 +328,7 @@ class PipelineRun:
         return profile, evidence
 
     def _claims_for(self, record: CandidateRecord, stored: bool) -> list[Claim]:
-        """Replay reuses the stored claims, as a real LLM may answer differently (NFR-07). Sorted by id for both."""
+        """Replay and resume reuse the stored claims, as a real LLM may answer differently (NFR-07). Sorted by id."""
         claims = self._repos.claims.list_by(candidate_id=record.id) if stored else []
         return sorted(claims or self._claims.extract(record.id, record.resume_text), key=lambda c: c.id)
 

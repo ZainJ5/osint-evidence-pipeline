@@ -1,5 +1,6 @@
 """QR-16: every JSON response of the API validates against the published OpenAPI schema (FR-15)."""
 
+import asyncio
 import time
 from pathlib import Path
 
@@ -16,7 +17,8 @@ from pipeline.adapters.fakes import (
     in_memory_repositories,
 )
 from pipeline.adapters.rule_claims import RuleBasedClaimProvider
-from pipeline.core.inputs import RunConfig
+from pipeline.core.errors import ScoringError
+from pipeline.core.inputs import CandidateInput, JobRequirementInput, RunConfig
 from pipeline.core.pipeline import PipelineRun
 from pipeline.interface.api import create_app
 from tests.helpers import fixture_routes
@@ -58,6 +60,38 @@ class SchemaChecker:
         return response
 
 
+class _BrokenLLM(RuleBasedClaimProvider):
+    def complete(self, prompt, schema):
+        return {"unexpected": "shape"}
+
+
+def _broken_pipeline(repos, blobs) -> PipelineRun:
+    """Collects and freezes, then fails at claim extraction: the run is 'failed' and resumable."""
+    return PipelineRun(
+        repos,
+        blobs,
+        FakeHttpClient(fixture_routes()),
+        _BrokenLLM(),
+        in_memory_eraser(repos, blobs),
+        HashingEmbedder(),
+        RunConfig(min_interval_seconds=0.0),
+    )
+
+
+async def _failed_run(system) -> str:
+    _, repos, blobs, _ = system
+    with pytest.raises(ScoringError):
+        await _broken_pipeline(repos, blobs).execute(*_inputs())
+    [run] = [r for r in repos.runs.list_by() if r.status == "failed"]
+    return run.id
+
+
+def _inputs():
+    candidate = CandidateInput(**BODY["candidate"])
+    job = JobRequirementInput(**{**BODY["job"], "required_skills": tuple(BODY["job"]["required_skills"])})
+    return candidate, job
+
+
 @pytest.fixture
 def checker(system):
     with TestClient(create_app(system[0], storage="memory")) as client:
@@ -74,7 +108,8 @@ def _wait_until_finished(checker: SchemaChecker, run_id: str) -> dict:
     raise AssertionError("background run did not finish")
 
 
-def test_every_success_response_matches_the_published_schema(checker):
+def test_every_success_response_matches_the_published_schema(checker, system):
+    failed_run = asyncio.run(_failed_run(system))
     checker.call("GET", "/health", "/health", 200)
     with SAMPLE_TXT.open("rb") as resume:
         checker.call("POST", "/resumes/parse", "/resumes/parse", 200, files={"file": ("sample.txt", resume)})
@@ -86,6 +121,7 @@ def test_every_success_response_matches_the_published_schema(checker):
     checker.call("GET", f"/snapshots/{snapshot_id}/raw", "/snapshots/{snapshot_id}/raw", 200)
     checker.call("POST", f"/runs/{report['run_id']}/replay", "/runs/{run_id}/replay", 200)
     checker.call("GET", f"/runs/{report['run_id']}/report", "/runs/{run_id}/report", 200)
+    checker.call("POST", f"/runs/{failed_run}/resume", "/runs/{run_id}/resume", 200)
     checker.call("DELETE", f"/candidates/{report['candidate_id']}", "/candidates/{candidate_id}", 204)
 
     published = {(method, path) for path, item in checker.openapi["paths"].items() for method in item}
@@ -99,6 +135,7 @@ def test_every_error_response_has_the_code_and_message_shape(checker):
     assert checker.call("GET", missing, "/runs/{run_id}", 404).json()["code"] == "RUN_NOT_FOUND"
     assert checker.call("GET", f"{missing}/report", "/runs/{run_id}/report", 404).json()["code"] == "REPORT_NOT_FOUND"
     assert checker.call("POST", f"{missing}/replay", "/runs/{run_id}/replay", 404).json()["code"] == "RUN_NOT_FOUND"
+    assert checker.call("POST", f"{missing}/resume", "/runs/{run_id}/resume", 404).json()["code"] == "RUN_NOT_FOUND"
     raw = checker.call("GET", "/snapshots/none/raw", "/snapshots/{snapshot_id}/raw", 404)
     assert raw.json()["code"] == "NOT_FOUND"
     gone = checker.call("DELETE", "/candidates/none", "/candidates/{candidate_id}", 404)
@@ -108,29 +145,17 @@ def test_every_error_response_has_the_code_and_message_shape(checker):
     no_name = {**BODY, "candidate": {k: v for k, v in BODY["candidate"].items() if k != "name"}}
     invalid = checker.call("POST", "/runs/start", "/runs/start", 422, json=no_name).json()
     assert invalid["code"] == "VALIDATION_ERROR" and "name" in invalid["message"]
-    checker.call("POST", "/runs", "/runs", 200, json=BODY)
+    finished = checker.call("POST", "/runs", "/runs", 200, json=BODY).json()["run_id"]
+    not_resumable = checker.call("POST", f"/runs/{finished}/resume", "/runs/{run_id}/resume", 422)
+    assert not_resumable.json()["code"] == "RUN_NOT_RESUMABLE"
     other_job = {**BODY, "job": {**BODY["job"], "required_skills": ["Go"]}}
     assert checker.call("POST", "/runs/start", "/runs/start", 409, json=other_job).json()["code"] == "JOB_CONFLICT"
     unreadable = checker.call("POST", "/resumes/parse", "/resumes/parse", 422, files={"file": ("cv.exe", b"MZ")})
     assert unreadable.json()["code"]
 
 
-class _BrokenLLM(RuleBasedClaimProvider):
-    def complete(self, prompt, schema):
-        return {"unexpected": "shape"}
-
-
 def test_a_failing_dependency_is_reported_as_502_with_the_error_shape():
-    repos, blobs = in_memory_repositories(), InMemoryBlobStore()
-    pipeline = PipelineRun(
-        repos,
-        blobs,
-        FakeHttpClient(fixture_routes()),
-        _BrokenLLM(),
-        in_memory_eraser(repos, blobs),
-        HashingEmbedder(),
-        RunConfig(min_interval_seconds=0.0),
-    )
+    pipeline = _broken_pipeline(in_memory_repositories(), InMemoryBlobStore())
     with TestClient(create_app(pipeline, storage="memory")) as client:
         response = SchemaChecker(client).call("POST", "/runs", "/runs", 502, json=BODY)
     assert response.json()["code"] == "LLM_BAD_OUTPUT"

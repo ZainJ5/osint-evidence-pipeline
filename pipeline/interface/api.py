@@ -32,13 +32,13 @@ from pipeline.interface.schemas import (
     SnapshotRawOut,
 )
 
-CONFLICT_CODES = {"JOB_CONFLICT", "HASH_MISMATCH"}
+CONFLICT_CODES = {"JOB_CONFLICT", "HASH_MISMATCH", "RUN_IN_PROGRESS"}
 CLAIM_FIELDS = ("text", "kind", "subject", "years", "rating", "solved")
 
 # Error responses each route can give; every error body is ErrorOut (QR-16).
 INVALID = {422: {"model": ErrorOut, "description": "Invalid request or input"}}
 NOT_FOUND = {404: {"model": ErrorOut, "description": "Not found"}}
-CONFLICT = {409: {"model": ErrorOut, "description": "Job id conflict or snapshot hash mismatch"}}
+CONFLICT = {409: {"model": ErrorOut, "description": "Job id conflict, run in progress or snapshot hash mismatch"}}
 UPSTREAM = {502: {"model": ErrorOut, "description": "A dependency failed, e.g. the claim extractor"}}
 
 
@@ -147,6 +147,14 @@ async def snapshot_raw(rt: App, snapshot_id: str):
 )
 async def replay(rt: App, run_id: str):
     return asdict(await rt.pipeline.replay(run_id))
+
+
+@router.post(
+    "/runs/{run_id}/resume", response_model=ReportOut, responses={**INVALID, **NOT_FOUND, **CONFLICT, **UPSTREAM}
+)
+async def resume(rt: App, run_id: str):
+    """Finish a run stopped after its snapshots were frozen (e.g. by a restart), without fetching again (QR-05)."""
+    return asdict(await rt.pipeline.resume(run_id, observer=rt.progress))
 
 
 @router.get("/runs/{run_id}/report", response_model=ReportOut, responses={**INVALID, **NOT_FOUND})
