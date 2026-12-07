@@ -15,7 +15,8 @@ final build: the final pull request from `chore/m3-final-integration` at `ee6582
 #85–#88 merged) plus #76, #79, #84, #94 (failure injection) and the remaining M3 fixes. Local runs: Windows 11,
 Python 3.11. The integration tests ran in CI against PostgreSQL 16 and MinIO (run
 [47859890595](https://github.com/ZainJ5/osint-evidence-pipeline/actions/runs/47859890595)). Raw outputs:
-`docs/records/m3/`. The CI run of the `m3-baseline` commit is linked in §5 when the tag is made.
+`docs/records/m3/`. `m3-baseline` tags the merge commit of #95 (`d64b6f0`), which has the same code, tests and CI
+configuration as `ee6582a`; its own CI run is linked in §5.
 
 ---
 
@@ -336,7 +337,9 @@ on the final integration branch (`9c5d09f`: a changed file left out of a commit 
 `0abc322` and `e105c12`). Since branch protection, no change has reached `main` without a green run. The final build
 is green: run [47859890595](https://github.com/ZainJ5/osint-evidence-pipeline/actions/runs/47859890595) (all gates,
 839 tests, 99.06 % line coverage). A manual or weekly run also scans the full history for secrets (run 47857788604,
-109 commits, no leaks). Run for the baseline: recorded here when `m3-baseline` is tagged.
+109 commits, no leaks). The baseline: `m3-baseline` tags the merge commit of #95 (`d64b6f0`), whose own CI run
+[47865994193](https://github.com/ZainJ5/osint-evidence-pipeline/actions/runs/47865994193) passed every gate (839 tests, 99.06 % line coverage, Pylint
+10.00, no leaks, migrations 001–003 applied).
 
 ---
 

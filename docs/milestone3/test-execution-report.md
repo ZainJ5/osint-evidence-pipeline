@@ -8,7 +8,7 @@ Every number is copied from a tool output in [`docs/records/m3/`](../records/m3/
 
 | Item | Value |
 |---|---|
-| Build | `chore/m3-final-integration` at `ee6582a`: `main` (`6efeab1`, which includes #88) plus the open M3 pull requests #76, #79, #84 and #94 (failure injection) and the M3 fixes, all in the final pull request #95. Last commit that changed code or tests: `7de3b0e`. After the final pull request is merged, the same code is tagged `m3-baseline`. |
+| Build | `chore/m3-final-integration` at `ee6582a`: `main` (`6efeab1`, which includes #88) plus the open M3 pull requests #76, #79, #84 and #94 (failure injection) and the M3 fixes, all in the final pull request #95. Last commit that changed code or tests: `7de3b0e`. The final pull request was merged on 2026-12-07; its merge commit `d64b6f0`, tagged `m3-baseline`, has the same code, tests and CI configuration, and its CI run 47865994193 passed (839 tests). |
 | Local runs | Windows 11, Python 3.11.7, pytest 8.4.2, coverage.py 7.18.0, Ruff 0.17.5, Pylint 4.1.4 |
 | CI run | GitHub Actions, Ubuntu, PostgreSQL 16 service, MinIO (`cgr.dev/chainguard/minio` pinned by digest): run [47859890595](https://github.com/ZainJ5/osint-evidence-pipeline/actions/runs/47859890595) on `ee6582a` |
 | Integration tests | Run in CI only (they need PostgreSQL and MinIO containers); 28 of 28 passed in the run above |
