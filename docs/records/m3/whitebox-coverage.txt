@@ -1,0 +1,140 @@
+# Recorded 2026-12-07 20:26 PST on Windows 11, Python 3.11.7, coverage.py 7.18.0, commit 11e648d + tests/whitebox/test_basis_paths_m3.py
+$ python -m pytest tests/whitebox -v -p no:cacheprovider --cov=pipeline/core --cov-branch --cov-report=term-missing
+============================= test session starts =============================
+platform win32 -- Python 3.11.7, pytest-8.4.2, pluggy-1.7.0 -- <venv>\Scripts\python.exe
+rootdir: <repo>
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.9, asyncio-1.5.0, cov-7.1.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collecting ... collected 77 items
+
+tests/whitebox/test_basis_paths_collection.py::test_wb_col_01_first_attempt_succeeds PASSED [  1%]
+tests/whitebox/test_basis_paths_collection.py::test_wb_col_02_retryable_status_with_no_retries_left_raises_it PASSED [  2%]
+tests/whitebox/test_basis_paths_collection.py::test_wb_col_03_non_transient_transport_error_is_reraised_at_once PASSED [  3%]
+tests/whitebox/test_basis_paths_collection.py::test_wb_col_04_transient_error_with_no_retries_left_raises_it PASSED [  5%]
+tests/whitebox/test_basis_paths_collection.py::test_wb_col_05_retry_after_503_backs_off_then_succeeds PASSED [  6%]
+tests/whitebox/test_basis_paths_collection.py::test_wb_col_06_compound_retry_condition[429-True] PASSED [  7%]
+tests/whitebox/test_basis_paths_collection.py::test_wb_col_06_compound_retry_condition[499-False] PASSED [  9%]
+tests/whitebox/test_basis_paths_collection.py::test_wb_col_06_compound_retry_condition[500-True] PASSED [ 10%]
+tests/whitebox/test_basis_paths_collection.py::test_wb_col_06_compound_retry_condition[599-True] PASSED [ 11%]
+tests/whitebox/test_basis_paths_collection.py::test_wb_col_07_loop_runs_its_maximum_number_of_times PASSED [ 12%]
+tests/whitebox/test_basis_paths_identity.py::test_wb_idn_01_no_accounts_gives_an_empty_profile PASSED [ 14%]
+tests/whitebox/test_basis_paths_identity.py::test_wb_idn_02_single_account_below_threshold_has_no_anchor_to_hop_through PASSED [ 15%]
+tests/whitebox/test_basis_paths_identity.py::test_wb_idn_03_single_anchored_account_does_not_hop_through_itself PASSED [ 16%]
+tests/whitebox/test_basis_paths_identity.py::test_wb_idn_04_second_account_links_by_one_hop_through_the_anchored_one PASSED [ 18%]
+tests/whitebox/test_basis_paths_identity.py::test_wb_idn_05_linked_with_reasons_keeps_rationale_unchanged PASSED [ 19%]
+tests/whitebox/test_basis_paths_identity.py::test_wb_idn_06_no_signal_but_zero_threshold_is_linked_with_placeholder_reason PASSED [ 20%]
+tests/whitebox/test_basis_paths_identity.py::test_wb_idn_07_reasons_below_threshold_get_the_not_linked_note PASSED [ 22%]
+tests/whitebox/test_basis_paths_m3.py::test_wb_inp_01_empty_name_is_rejected PASSED [ 23%]
+tests/whitebox/test_basis_paths_m3.py::test_wb_inp_02_invalid_email_is_rejected PASSED [ 24%]
+tests/whitebox/test_basis_paths_m3.py::test_wb_inp_03_empty_resume_is_rejected PASSED [ 25%]
+tests/whitebox/test_basis_paths_m3.py::test_wb_inp_04_no_handles_is_valid PASSED [ 27%]
+tests/whitebox/test_basis_paths_m3.py::test_wb_inp_05_unknown_source_is_rejected PASSED [ 28%]
+tests/whitebox/test_basis_paths_m3.py::test_wb_inp_06_invalid_handle_is_rejected PASSED [ 29%]
+tests/whitebox/test_basis_paths_m3.py::test_wb_inp_07_one_valid_handle_passes_the_loop_once PASSED [ 31%]
+tests/whitebox/test_basis_paths_m3.py::test_wb_inp_08_09_other_conditions_of_the_name_predicate[WB-INP-08 blank after strip] PASSED [ 32%]
+tests/whitebox/test_basis_paths_m3.py::test_wb_inp_08_09_other_conditions_of_the_name_predicate[WB-INP-09 longer than 200] PASSED [ 33%]
+tests/whitebox/test_basis_paths_m3.py::test_wb_inp_10_resume_over_the_limit_is_rejected PASSED [ 35%]
+tests/whitebox/test_basis_paths_m3.py::test_wb_inp_11_missing_handle_value_is_rejected_not_crashed PASSED [ 36%]
+tests/whitebox/test_basis_paths_m3.py::test_wb_inp_12_blank_job_id_is_rejected PASSED [ 37%]
+tests/whitebox/test_basis_paths_m3.py::test_wb_inp_13_no_required_skills_is_rejected PASSED [ 38%]
+tests/whitebox/test_basis_paths_m3.py::test_wb_inp_14_blank_skill_is_rejected PASSED [ 40%]
+tests/whitebox/test_basis_paths_m3.py::test_wb_inp_15_valid_job_passes_every_check PASSED [ 41%]
+tests/whitebox/test_basis_paths_m3.py::test_wb_inp_16_blank_title_alone_is_rejected PASSED [ 42%]
+tests/whitebox/test_basis_paths_m3.py::test_wb_inp_17_more_than_50_skills_is_rejected PASSED [ 44%]
+tests/whitebox/test_basis_paths_m3.py::test_wb_inp_18_empty_string_skill_is_rejected PASSED [ 45%]
+tests/whitebox/test_basis_paths_m3.py::test_wb_inp_19_nan_is_rejected_as_not_finite PASSED [ 46%]
+tests/whitebox/test_basis_paths_m3.py::test_wb_inp_20_out_of_range_value_is_rejected PASSED [ 48%]
+tests/whitebox/test_basis_paths_m3.py::test_wb_inp_21_value_in_range_passes PASSED [ 49%]
+tests/whitebox/test_basis_paths_m3.py::test_wb_inp_22_24_other_conditions_of_the_finite_predicate[WB-INP-22 bool] PASSED [ 50%]
+tests/whitebox/test_basis_paths_m3.py::test_wb_inp_22_24_other_conditions_of_the_finite_predicate[WB-INP-23 not a number] PASSED [ 51%]
+tests/whitebox/test_basis_paths_m3.py::test_wb_inp_22_24_other_conditions_of_the_finite_predicate[WB-INP-24 infinity] PASSED [ 53%]
+tests/whitebox/test_basis_paths_m3.py::test_wb_inp_25_value_above_the_upper_bound_is_rejected PASSED [ 54%]
+tests/whitebox/test_basis_paths_m3.py::test_wb_inp_run_config_rejects_a_zero_link_threshold PASSED [ 55%]
+tests/whitebox/test_basis_paths_m3.py::test_wb_sco_12_no_evidence_is_unsupported PASSED [ 57%]
+tests/whitebox/test_basis_paths_m3.py::test_wb_sco_13_node_that_is_not_an_achievement_is_skipped PASSED [ 58%]
+tests/whitebox/test_basis_paths_m3.py::test_wb_sco_14_matching_rating_supports_the_claim PASSED [ 59%]
+tests/whitebox/test_basis_paths_m3.py::test_wb_sco_15_achievement_without_any_rating_is_unsupported PASSED [ 61%]
+tests/whitebox/test_basis_paths_m3.py::test_wb_sco_16_achievement_on_another_platform_is_skipped PASSED [ 62%]
+tests/whitebox/test_basis_paths_m3.py::test_wb_sco_17_claim_without_a_rating_value_is_unsupported PASSED [ 63%]
+tests/whitebox/test_basis_paths_m3.py::test_wb_sco_18_best_of_rating_and_max_rating_with_rank_in_the_rationale PASSED [ 64%]
+tests/whitebox/test_basis_paths_m3.py::test_wb_sco_19_threshold_label_below_the_claim[WB-SCO-19a partial at 80%] PASSED [ 66%]
+tests/whitebox/test_basis_paths_m3.py::test_wb_sco_19_threshold_label_below_the_claim[WB-SCO-19b unsupported below 80%] PASSED [ 67%]
+tests/whitebox/test_basis_paths_m3.py::test_wb_rec_01_unknown_run_is_not_found PASSED [ 68%]
+tests/whitebox/test_basis_paths_m3.py::test_wb_rec_02_run_active_in_this_process_is_refused PASSED [ 70%]
+tests/whitebox/test_basis_paths_m3.py::test_wb_rec_03_finished_run_is_not_resumable PASSED [ 71%]
+tests/whitebox/test_basis_paths_m3.py::test_wb_rec_04_analysis_failing_again_marks_the_run_failed PASSED [ 72%]
+tests/whitebox/test_basis_paths_m3.py::test_wb_rec_05_failed_run_resumes_to_done PASSED [ 74%]
+tests/whitebox/test_basis_paths_m3.py::test_wb_rec_06_running_run_without_frozen_snapshots_is_not_resumable PASSED [ 75%]
+tests/whitebox/test_basis_paths_m3.py::test_wb_rec_07_stopped_resume_releases_the_run_and_keeps_it_resumable PASSED [ 76%]
+tests/whitebox/test_basis_paths_m3.py::test_wb_rec_cancellation_is_not_recorded_as_a_failure PASSED [ 77%]
+tests/whitebox/test_basis_paths_scoring.py::test_wb_sco_01_no_matching_skill_node_is_unsupported PASSED [ 79%]
+tests/whitebox/test_basis_paths_scoring.py::test_wb_sco_02_skill_without_claimed_duration_is_supported PASSED [ 80%]
+tests/whitebox/test_basis_paths_scoring.py::test_wb_sco_03_years_claimed_but_no_usable_dates_is_partial PASSED [ 81%]
+tests/whitebox/test_basis_paths_scoring.py::test_wb_sco_04_observed_years_equal_to_claim_is_supported PASSED [ 83%]
+tests/whitebox/test_basis_paths_scoring.py::test_wb_sco_05_conditional_expression_in_node_8[2.5-2020-01-01-2022-12-01-supported] PASSED [ 84%]
+tests/whitebox/test_basis_paths_scoring.py::test_wb_sco_05_conditional_expression_in_node_8[2-2020-01-02-2022-01-01-partially_supported] PASSED [ 85%]
+tests/whitebox/test_basis_paths_scoring.py::test_wb_sco_06_unknown_component_is_rejected PASSED [ 87%]
+tests/whitebox/test_basis_paths_scoring.py::test_wb_sco_07_negative_weight_is_rejected PASSED [ 88%]
+tests/whitebox/test_basis_paths_scoring.py::test_wb_sco_08_all_zero_weights_are_rejected PASSED [ 89%]
+tests/whitebox/test_basis_paths_scoring.py::test_wb_sco_09_valid_weights_are_merged_over_the_defaults PASSED [ 90%]
+tests/whitebox/test_basis_paths_scoring.py::test_wb_sco_10_compound_weight_predicate[True-False] PASSED [ 92%]
+tests/whitebox/test_basis_paths_scoring.py::test_wb_sco_10_compound_weight_predicate[0.3-False] PASSED [ 93%]
+tests/whitebox/test_basis_paths_scoring.py::test_wb_sco_10_compound_weight_predicate[None-False] PASSED [ 94%]
+tests/whitebox/test_basis_paths_scoring.py::test_wb_sco_10_compound_weight_predicate[0-True] PASSED [ 96%]
+tests/whitebox/test_basis_paths_scoring.py::test_wb_sco_10_compound_weight_predicate[0.0-True] PASSED [ 97%]
+tests/whitebox/test_basis_paths_scoring.py::test_wb_sco_11_non_finite_weight_is_rejected[nan] PASSED [ 98%]
+tests/whitebox/test_basis_paths_scoring.py::test_wb_sco_11_non_finite_weight_is_rejected[inf] PASSED [100%]
+
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.11.7-final-0 _______________
+
+Name                                        Stmts   Miss Branch BrPart  Cover   Missing
+---------------------------------------------------------------------------------------
+pipeline\core\__init__.py                       0      0      0      0   100%
+pipeline\core\collection\__init__.py            6      0      0      0   100%
+pipeline\core\collection\codeforces.py         31     19      8      0    31%   22-34, 39-48
+pipeline\core\collection\collector.py          67      8     16      3    87%   31, 34, 65, 70, 73, 78-79, 90
+pipeline\core\collection\factory.py            30      8      4      1    68%   24, 29, 33, 37-38, 49-51
+pipeline\core\collection\github.py             44     28     10      0    30%   21-34, 37-39, 44-45, 50-61, 66-72
+pipeline\core\collection\leetcode.py           19      8      4      0    48%   30-37
+pipeline\core\collection\rate_limiter.py       49      9     10      3    80%   15, 17, 28, 32, 48-50, 62-63
+pipeline\core\collection\runner.py             31      9      8      1    59%   31-33, 40-45, 49
+pipeline\core\errors.py                        22      0      2      0   100%
+pipeline\core\identity\__init__.py              0      0      0      0   100%
+pipeline\core\identity\profiles.py             36     24     10      0    26%   19-21, 25-29, 33-38, 46-55
+pipeline\core\identity\resolver.py             44      2     18      2    94%   27, 29
+pipeline\core\identity\signals.py              58      3     18      4    91%   55, 59, 73->72, 103
+pipeline\core\inputs.py                        65      2     26      1    97%   87-88
+pipeline\core\intake.py                        57     38     26      1    24%   30-34, 40-51, 56-61, 65-66, 70-76, 81-86
+pipeline\core\log.py                           33     21      8      0    29%   11-17, 24-28, 35-37, 46-51
+pipeline\core\matching\__init__.py              0      0      0      0   100%
+pipeline\core\matching\evidence_search.py      45      8     14      4    76%   20, 44, 51, 53, 55, 60-62
+pipeline\core\matching\matcher.py              75     28     30      9    55%   25, 37-38, 41-42, 44-45, 46->48, 57-59, 67, 71-78, 83-87, 92-95
+pipeline\core\matching\normalizer.py           25      1     10      1    94%   68
+pipeline\core\matching\vector_index.py         32     21      8      0    28%   19-20, 24-31, 35-45
+pipeline\core\models.py                       138      1      2      0    99%   66
+pipeline\core\pipeline.py                     224     41     28      5    78%   92-95, 148, 152, 157, 193, 226-246, 250, 254-256, 259, 263-266, 273-274, 289, 313->316, 339-345, 351-352, 360
+pipeline\core\ports.py                         37      0      0      0   100%
+pipeline\core\queries.py                       93     93     12      0     0%   3-222
+pipeline\core\scoring\__init__.py               0      0      0      0   100%
+pipeline\core\scoring\claims.py                48     10     18      6    73%   46, 50, 55, 57, 60-62, 68, 71, 89, 105->103
+pipeline\core\scoring\rules.py                109      8     26      1    92%   64, 161-171
+pipeline\core\scoring\scoring.py               56      6     14      1    84%   55-60
+pipeline\core\scoring\verifier.py              14      1      4      1    89%   19
+pipeline\core\skills.py                        20      1      2      1    91%   191
+pipeline\core\snapshot\__init__.py              0      0      0      0   100%
+pipeline\core\snapshot\extractor.py            45     19     12      4    53%   17, 27, 31, 38-42, 48-51, 54-62
+pipeline\core\snapshot\parsers.py             123     85     42      0    23%   15-16, 31-37, 41, 60-69, 73-88, 92-96, 100-111, 115-126, 135-144, 148-159, 163-194, 203-225
+pipeline\core\snapshot\store.py                33     19      6      0    36%   23-45, 49-62
+---------------------------------------------------------------------------------------
+TOTAL                                        1709    521    396     49    65%
+============================= 77 passed in 2.58s ==============================
+
+# Per-function branch coverage of the M3 targets, tests/whitebox/test_basis_paths_m3.py alone (coverage JSON report):
+CandidateInput.__post_init__         statements  11  missed 0  branches 12  partial 0  100%
+JobRequirementInput.__post_init__    statements   6  missed 0  branches  6  partial 0  100%
+_check_number                        statements   4  missed 0  branches  4  partial 0  100%
+PipelineRun.resume                   statements  17  missed 0  branches  6  partial 0  100%
+RatingClaimRule.verify               statements  14  missed 0  branches  6  partial 0  100%
+_threshold_label                     statements   3  missed 0  branches  2  partial 0  100%

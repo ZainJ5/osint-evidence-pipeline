@@ -1,0 +1,38 @@
+# Recorded 2026-12-07. Each M3 fix branch starts with a test-only commit. These are the results of running that
+# commit's new tests on the commit itself (git worktree at the commit; Windows 11, Python 3.11.7), before the fix.
+# The fix commit that follows makes them pass; the full suite on the final build is in coverage-full.txt and ci-run.txt.
+
+$ git worktree add --detach <tmp> 0331e1b && pytest -q tests/unit/snapshot/test_ins10_delete_freeze_race.py     (INS-10)
+E           pipeline.core.errors.SnapshotError: snapshot blob missing
+FAILED tests/unit/snapshot/test_ins10_delete_freeze_race.py::test_byte_identical_payloads_of_two_candidates_are_stored_under_different_keys
+FAILED tests/unit/snapshot/test_ins10_delete_freeze_race.py::test_freeze_racing_a_delete_keeps_the_other_candidates_snapshot_loadable
+2 failed in 0.85s
+-> fixed by b62a1ce "Fix INS-10: key snapshot blobs per candidate"
+
+$ git worktree add --detach <tmp> 91ef9db && pytest -q --tb=line tests/system/test_api_schema.py               (QR-16, M3-DEF-03)
+tests\system\test_api_schema.py:53: AssertionError: GET /health 200 publishes an empty schema
+tests\system\test_api_schema.py:95: KeyError: 'ErrorOut'
+tests\system\test_api_schema.py:47: AssertionError: POST /runs does not declare 502
+FAILED tests/system/test_api_schema.py::test_every_success_response_matches_the_published_schema
+FAILED tests/system/test_api_schema.py::test_every_error_response_has_the_code_and_message_shape
+FAILED tests/system/test_api_schema.py::test_a_failing_dependency_is_reported_as_502_with_the_error_shape
+3 failed, 1 warning in 2.77s
+-> fixed by 06d9731 "Publish a response schema for every endpoint and one error shape (QR-16)"
+
+$ git worktree add --detach <tmp> e257a8e && pytest -q --tb=line tests/system/test_recovery.py                 (QR-05, M3-DEF-02)
+tests\system\test_recovery.py:55: AttributeError: 'PipelineRun' object has no attribute 'resume'
+tests\system\test_recovery.py:75: AttributeError: 'PipelineRun' object has no attribute 'resume'
+tests\system\test_recovery.py:91: AttributeError: 'PipelineRun' object has no attribute 'resume'
+tests\system\test_recovery.py:99: AttributeError: 'PipelineRun' object has no attribute 'resume'
+tests\system\test_recovery.py:121: AttributeError: 'PipelineRun' object has no attribute 'resume'
+5 failed in 0.49s
+-> fixed by a20392a "Resume a run stopped after its snapshots were frozen (QR-05)"
+
+$ git worktree add --detach <tmp> a3116ad && pytest -q tests/unit/collection/test_candidate_input.py            (VV-AN-04)
+E           Failed: DID NOT RAISE <class 'pipeline.core.errors.ValidationError'>
+FAILED tests/unit/collection/test_candidate_input.py::test_run_config_link_threshold_boundaries[BB-FR01-22]
+1 failed, 30 passed in 0.58s
+-> fixed by 65aa460 "Reject a link threshold of 0 (VV-AN-04)"
+
+# Earlier M3 red runs recorded by their authors: NFR-03 in performance.txt (BEFORE section, 95eaccd);
+# rate limiter across event loops, 0cc7a51 "1 failed, 13 passed" (SE423 M3 report section 2.3).

@@ -221,6 +221,7 @@ class PostgresEraser(CandidateEraser):
         self._blobs = blob_store
 
     def delete_candidate(self, candidate_id: str) -> None:
+        # New keys are per candidate (INS-10); the check still protects shared keys frozen before that fix.
         unshared = self._db.query(
             "SELECT DISTINCT s.object_key FROM snapshots s WHERE s.candidate_id = %s AND NOT EXISTS "
             "(SELECT 1 FROM snapshots o WHERE o.object_key = s.object_key AND o.candidate_id <> %s)",

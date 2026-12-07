@@ -1,0 +1,66 @@
+# Recorded 2026-12-07 20:56 Pakistan Standard Time on Windows 11, Python 3.11.7, commit ee6582a
+# Every test except tests/integration (PostgreSQL/MinIO run in CI: see ci-run.txt)
+$ python -m pytest --ignore=tests/integration --cov=pipeline/core --cov-branch --cov-report=term-missing -q
+........................................................................ [  8%]
+........................................................................ [ 17%]
+........................................................................ [ 26%]
+........................................................................ [ 35%]
+........................................................................ [ 44%]
+........................................................................ [ 53%]
+........................................................................ [ 62%]
+........................................................................ [ 71%]
+........................................................................ [ 79%]
+........................................................................ [ 88%]
+........................................................................ [ 97%]
+...................                                                      [100%]
+============================== warnings summary ===============================
+<venv>\Lib\site-packages\fastapi\telemetry\_api.py:10
+  <venv>\Lib\site-packages\fastapi\telemetry\_api.py:10: DeprecationWarning: The opentelemetry._logs module is deprecated since version 1.46.0 and will be removed in a future release. Use opentelemetry.logs instead.
+    from opentelemetry._logs import Logger, LoggerProvider, SeverityNumber
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.11.7-final-0 _______________
+
+Name                                        Stmts   Miss Branch BrPart  Cover   Missing
+---------------------------------------------------------------------------------------
+pipeline\core\__init__.py                       0      0      0      0   100%
+pipeline\core\collection\__init__.py            6      0      0      0   100%
+pipeline\core\collection\codeforces.py         31      0      8      0   100%
+pipeline\core\collection\collector.py          67      0     16      0   100%
+pipeline\core\collection\factory.py            30      0      4      0   100%
+pipeline\core\collection\github.py             44      2     10      0    96%   70-71
+pipeline\core\collection\leetcode.py           19      0      4      0   100%
+pipeline\core\collection\rate_limiter.py       49      0     10      0   100%
+pipeline\core\collection\runner.py             31      0      8      0   100%
+pipeline\core\errors.py                        22      0      2      0   100%
+pipeline\core\identity\__init__.py              0      0      0      0   100%
+pipeline\core\identity\profiles.py             36      1     10      1    96%   54
+pipeline\core\identity\resolver.py             44      0     18      0   100%
+pipeline\core\identity\signals.py              58      0     18      0   100%
+pipeline\core\inputs.py                        65      0     26      0   100%
+pipeline\core\intake.py                        57      0     26      0   100%
+pipeline\core\log.py                           33      0      8      0   100%
+pipeline\core\matching\__init__.py              0      0      0      0   100%
+pipeline\core\matching\evidence_search.py      45      1     14      1    97%   61
+pipeline\core\matching\matcher.py              75      1     30      1    98%   94
+pipeline\core\matching\normalizer.py           25      0     10      0   100%
+pipeline\core\matching\vector_index.py         32      0      8      0   100%
+pipeline\core\models.py                       138      0      2      0   100%
+pipeline\core\pipeline.py                     224      2     28      0    99%   344-345
+pipeline\core\ports.py                         37      0      0      0   100%
+pipeline\core\queries.py                       93      5     12      4    91%   87, 162-163, 186->188, 211, 221
+pipeline\core\scoring\__init__.py               0      0      0      0   100%
+pipeline\core\scoring\claims.py                48      0     18      0   100%
+pipeline\core\scoring\rules.py                109      0     26      0   100%
+pipeline\core\scoring\scoring.py               56      0     14      0   100%
+pipeline\core\scoring\verifier.py              14      0      4      0   100%
+pipeline\core\skills.py                        20      0      2      0   100%
+pipeline\core\snapshot\__init__.py              0      0      0      0   100%
+pipeline\core\snapshot\extractor.py            45      1     12      0    98%   62
+pipeline\core\snapshot\parsers.py             123      3     42      4    96%   93->92, 96, 136, 149
+pipeline\core\snapshot\store.py                33      0      6      0   100%
+---------------------------------------------------------------------------------------
+TOTAL                                        1709     16    396     11    99%
+811 passed, 1 warning in 43.90s
+exit=0

@@ -1,0 +1,197 @@
+# CI run https://github.com/ZainJ5/osint-evidence-pipeline/actions/runs/47859890595 (conclusion: success)
+# Commit ee6582a on chore/m3-final-integration (merge of main at 6efeab1; the last commit that changed code or tests is 7de3b0e).
+# Later commits change documents only.
+# Extracted from `gh run view 47859890595 --log`: the quality-gate steps, with timestamps, colour codes and env blocks removed.
+
+[Secret scan] Run gitleaks/gitleaks-action@v2
+[Secret scan] (node:2798) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+[Secret scan] (Use `node --trace-deprecation ...` to show where the warning was created)
+[Secret scan] (node:2798) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+[Secret scan] [ZainJ5] is an individual user. No license key is required.
+[Secret scan] gitleaks version: 8.24.3
+[Secret scan] Version to install: 8.24.3 (target directory: /tmp/gitleaks-8.24.3)
+[Secret scan] Received 5713632 of 5713632 (100.0%), 15.9 MBs/sec
+[Secret scan] [command]/usr/bin/tar -xf /home/runner/work/_temp/ad576704-f71f-4c28-8633-89ed8dc5aa5c/cache.tzst -P -C /home/runner/work/osint-evidence-pipeline/osint-evidence-pipeline --use-compress-program unzstd
+[Secret scan] event type: push
+[Secret scan] gitleaks cmd: gitleaks detect --redact -v --exit-code=2 --report-format=sarif --report-path=results.sarif --log-level=debug --log-opts=--no-merges --first-parent 78a68b3cd0b90e8b6b65e0018a7b044b4416a3f0^..ee6582aa8edee8045ddaedcc9eab490eb591e263
+[Secret scan] [command]/tmp/gitleaks-8.24.3/gitleaks detect --redact -v --exit-code=2 --report-format=sarif --report-path=results.sarif --log-level=debug --log-opts=--no-merges --first-parent 78a68b3cd0b90e8b6b65e0018a7b044b4416a3f0^..ee6582aa8edee8045ddaedcc9eab490eb591e263
+[Secret scan] 
+[Secret scan]     ○
+[Secret scan]     │╲
+[Secret scan]     │ ○
+[Secret scan]     ○ ░
+[Secret scan]     ░    gitleaks
+[Secret scan] 
+[Secret scan] 3:55PM INF 20 commits scanned.
+[Secret scan] 3:55PM INF scanned ~217158 bytes (217.16 KB) in 190ms
+[Secret scan] 3:55PM INF no leaks found
+[Secret scan] Root directory input is valid!
+[Secret scan] Beginning upload of artifact content to blob storage
+[Secret scan] Uploaded bytes 6824
+[Secret scan] Finished uploading artifact content to blob storage!
+[Secret scan] SHA256 digest of uploaded artifact zip is 02d22aa94e2a01711b08fa370cbf4bd0b0d7e8677c24193741c76e83b265db66
+[Secret scan] Finalizing artifact upload
+[Secret scan] ✅ No leaks detected
+[Ruff lint] Run ruff check .
+[Ruff lint] ruff check .
+[Ruff lint] shell: /usr/bin/bash -e {0}
+[Ruff lint] All checks passed!
+[Ruff format] Run ruff format --check .
+[Ruff format] ruff format --check .
+[Ruff format] shell: /usr/bin/bash -e {0}
+[Ruff format] 149 files already formatted
+[Pylint] Run pylint pipeline --fail-under=9.9
+[Pylint] pylint pipeline --fail-under=9.9
+[Pylint] shell: /usr/bin/bash -e {0}
+[Pylint] 
+[Pylint] ------------------------------------
+[Pylint] Your code has been rated at 10.00/10
+[Pylint] 
+[Dependency direction] Run ! grep -rnE "from pipeline\.(adapters|interface)|import pipeline\.(adapters|interface)" pipeline/core
+[Dependency direction] ! grep -rnE "from pipeline\.(adapters|interface)|import pipeline\.(adapters|interface)" pipeline/core
+[Dependency direction] shell: /usr/bin/bash -e {0}
+[No browser automation] Run ! grep -niE "selenium|playwright" pyproject.toml
+[No browser automation] ! grep -niE "selenium|playwright" pyproject.toml
+[No browser automation] shell: /usr/bin/bash -e {0}
+[Migrate database] Run python -m pipeline.adapters.migrate
+[Migrate database] python -m pipeline.adapters.migrate
+[Migrate database] shell: /usr/bin/bash -e {0}
+[Migrate database] applied 3 migration(s): 001_initial, 002_ui_support, 003_run_collected_at
+[Tests with coverage] Run pytest --cov=pipeline/core --cov-report=term --cov-report=xml --cov-fail-under=60
+[Tests with coverage] pytest --cov=pipeline/core --cov-report=term --cov-report=xml --cov-fail-under=60
+[Tests with coverage] shell: /usr/bin/bash -e {0}
+[Tests with coverage] ============================= test session starts ==============================
+[Tests with coverage] platform linux -- Python 3.12.16, pytest-8.4.2, pluggy-1.7.0
+[Tests with coverage] rootdir: /home/runner/work/osint-evidence-pipeline/osint-evidence-pipeline
+[Tests with coverage] configfile: pyproject.toml
+[Tests with coverage] testpaths: tests
+[Tests with coverage] plugins: anyio-4.16.0, asyncio-1.5.0, cov-7.1.0, platformdirs-4.14.9
+[Tests with coverage] asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+[Tests with coverage] collected 839 items
+[Tests with coverage] 
+[Tests with coverage] tests/blackbox/test_bb_api.py .............                              [  1%]
+[Tests with coverage] tests/blackbox/test_bb_candidate.py ............                         [  2%]
+[Tests with coverage] tests/blackbox/test_bb_collection.py ........................            [  5%]
+[Tests with coverage] tests/blackbox/test_bb_identity.py .........                             [  6%]
+[Tests with coverage] tests/blackbox/test_bb_inputs.py ....................................    [ 11%]
+[Tests with coverage] tests/blackbox/test_bb_matching.py ........                              [ 12%]
+[Tests with coverage] tests/blackbox/test_bb_reliability.py .....                              [ 12%]
+[Tests with coverage] tests/blackbox/test_bb_replay.py ....                                    [ 13%]
+[Tests with coverage] tests/blackbox/test_bb_scoring.py .................                      [ 15%]
+[Tests with coverage] tests/blackbox/test_bb_verification.py ................                  [ 17%]
+[Tests with coverage] tests/integration/test_minio.py ...                                      [ 17%]
+[Tests with coverage] tests/integration/test_pipeline_postgres.py ...                          [ 17%]
+[Tests with coverage] tests/integration/test_postgres.py ........                              [ 18%]
+[Tests with coverage] tests/integration/test_repository_contract_postgres.py ..............    [ 20%]
+[Tests with coverage] tests/stress/test_collection_stress.py .                                 [ 20%]
+[Tests with coverage] tests/stress/test_nfr03_performance.py ..                                [ 20%]
+[Tests with coverage] tests/system/test_api.py ....                                            [ 21%]
+[Tests with coverage] tests/system/test_api_schema.py ....                                     [ 21%]
+[Tests with coverage] tests/system/test_api_ui.py ...........                                  [ 23%]
+[Tests with coverage] tests/system/test_failure_injection.py ..                                [ 23%]
+[Tests with coverage] tests/system/test_inspection_m2.py .....                                 [ 23%]
+[Tests with coverage] tests/system/test_pipeline_injection.py ..                               [ 24%]
+[Tests with coverage] tests/system/test_pipeline_observer.py .......                           [ 25%]
+[Tests with coverage] tests/system/test_pipeline_system.py .........                           [ 26%]
+[Tests with coverage] tests/system/test_recovery.py .....                                      [ 26%]
+[Tests with coverage] tests/unit/adapters/test_claude_llm.py ................                  [ 28%]
+[Tests with coverage] tests/unit/adapters/test_http_adapter.py .......                         [ 29%]
+[Tests with coverage] tests/unit/adapters/test_postgres_rows.py .........                      [ 30%]
+[Tests with coverage] tests/unit/adapters/test_repository_contract.py ...............          [ 32%]
+[Tests with coverage] tests/unit/adapters/test_resume_reader.py ..........                     [ 33%]
+[Tests with coverage] tests/unit/adapters/test_rule_claims.py ................................ [ 37%]
+[Tests with coverage] ....................                                                     [ 39%]
+[Tests with coverage] tests/unit/collection/test_candidate_input.py .......................... [ 42%]
+[Tests with coverage] .....                                                                    [ 43%]
+[Tests with coverage] tests/unit/collection/test_collection_runner.py ......                   [ 44%]
+[Tests with coverage] tests/unit/collection/test_collector_contract.py ....................... [ 46%]
+[Tests with coverage] ..........                                                               [ 48%]
+[Tests with coverage] tests/unit/collection/test_collector_factory.py ............             [ 49%]
+[Tests with coverage] tests/unit/collection/test_collector_retry.py ...............            [ 51%]
+[Tests with coverage] tests/unit/collection/test_rate_limiter.py ...............               [ 53%]
+[Tests with coverage] tests/unit/collection/test_source_collectors.py .......................  [ 55%]
+[Tests with coverage] tests/unit/core/test_intake.py ........                                  [ 56%]
+[Tests with coverage] tests/unit/core/test_log.py ....                                         [ 57%]
+[Tests with coverage] tests/unit/core/test_pipeline_repository_map.py ......                   [ 57%]
+[Tests with coverage] tests/unit/identity/test_crosslink_signal.py .........                   [ 58%]
+[Tests with coverage] tests/unit/identity/test_email_signal.py .........                       [ 60%]
+[Tests with coverage] tests/unit/identity/test_handle_signal.py ..........                     [ 61%]
+[Tests with coverage] tests/unit/identity/test_inspection_m2_identity.py .                     [ 61%]
+[Tests with coverage] tests/unit/identity/test_name_signal.py .........                        [ 62%]
+[Tests with coverage] tests/unit/identity/test_profiles.py ............                        [ 63%]
+[Tests with coverage] tests/unit/identity/test_resolver.py .....................               [ 66%]
+[Tests with coverage] tests/unit/matching/test_requirement_matcher.py ........................ [ 69%]
+[Tests with coverage] ...                                                                      [ 69%]
+[Tests with coverage] tests/unit/matching/test_skill_normalizer.py ........................... [ 72%]
+[Tests with coverage] .........                                                                [ 73%]
+[Tests with coverage] tests/unit/matching/test_vector_index.py ............                    [ 75%]
+[Tests with coverage] tests/unit/scoring/test_claim_extraction_realistic.py ..........         [ 76%]
+[Tests with coverage] tests/unit/scoring/test_claims.py .....................                  [ 79%]
+[Tests with coverage] tests/unit/scoring/test_inspection_m2_scoring.py ......                  [ 79%]
+[Tests with coverage] tests/unit/scoring/test_rating_rule.py .........                         [ 80%]
+[Tests with coverage] tests/unit/scoring/test_scoring.py .............                         [ 82%]
+[Tests with coverage] tests/unit/scoring/test_skill_rule.py .................                  [ 84%]
+[Tests with coverage] tests/unit/scoring/test_solved_rule.py ..............                    [ 86%]
+[Tests with coverage] tests/unit/scoring/test_verifier.py ...                                  [ 86%]
+[Tests with coverage] tests/unit/snapshot/test_extractor.py .........                          [ 87%]
+[Tests with coverage] tests/unit/snapshot/test_ins10_delete_freeze_race.py ..                  [ 87%]
+[Tests with coverage] tests/unit/snapshot/test_parsers.py ................                     [ 89%]
+[Tests with coverage] tests/unit/snapshot/test_snapshot_store.py ..........                    [ 90%]
+[Tests with coverage] tests/whitebox/test_basis_paths_collection.py ..........                 [ 92%]
+[Tests with coverage] tests/whitebox/test_basis_paths_identity.py .......                      [ 92%]
+[Tests with coverage] tests/whitebox/test_basis_paths_m3.py .................................. [ 96%]
+[Tests with coverage] .........                                                                [ 97%]
+[Tests with coverage] tests/whitebox/test_basis_paths_scoring.py .................             [100%]
+[Tests with coverage] 
+[Tests with coverage] =============================== warnings summary ===============================
+[Tests with coverage] ../../../../../opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/telemetry/_api.py:10
+[Tests with coverage]   /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/telemetry/_api.py:10: DeprecationWarning: The opentelemetry._logs module is deprecated since version 1.46.0 and will be removed in a future release. Use opentelemetry.logs instead.
+[Tests with coverage]     from opentelemetry._logs import Logger, LoggerProvider, SeverityNumber
+[Tests with coverage] 
+[Tests with coverage] -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+[Tests with coverage] ================================ tests coverage ================================
+[Tests with coverage] _______________ coverage: platform linux, python 3.12.16-final-0 _______________
+[Tests with coverage] 
+[Tests with coverage] Name                                        Stmts   Miss  Cover
+[Tests with coverage] ---------------------------------------------------------------
+[Tests with coverage] pipeline/core/__init__.py                       0      0   100%
+[Tests with coverage] pipeline/core/collection/__init__.py            6      0   100%
+[Tests with coverage] pipeline/core/collection/codeforces.py         31      0   100%
+[Tests with coverage] pipeline/core/collection/collector.py          67      0   100%
+[Tests with coverage] pipeline/core/collection/factory.py            30      0   100%
+[Tests with coverage] pipeline/core/collection/github.py             44      2    95%
+[Tests with coverage] pipeline/core/collection/leetcode.py           19      0   100%
+[Tests with coverage] pipeline/core/collection/rate_limiter.py       49      0   100%
+[Tests with coverage] pipeline/core/collection/runner.py             31      0   100%
+[Tests with coverage] pipeline/core/errors.py                        22      0   100%
+[Tests with coverage] pipeline/core/identity/__init__.py              0      0   100%
+[Tests with coverage] pipeline/core/identity/profiles.py             36      1    97%
+[Tests with coverage] pipeline/core/identity/resolver.py             44      0   100%
+[Tests with coverage] pipeline/core/identity/signals.py              58      0   100%
+[Tests with coverage] pipeline/core/inputs.py                        65      0   100%
+[Tests with coverage] pipeline/core/intake.py                        57      0   100%
+[Tests with coverage] pipeline/core/log.py                           33      0   100%
+[Tests with coverage] pipeline/core/matching/__init__.py              0      0   100%
+[Tests with coverage] pipeline/core/matching/evidence_search.py      45      1    98%
+[Tests with coverage] pipeline/core/matching/matcher.py              75      1    99%
+[Tests with coverage] pipeline/core/matching/normalizer.py           25      0   100%
+[Tests with coverage] pipeline/core/matching/vector_index.py         32      0   100%
+[Tests with coverage] pipeline/core/models.py                       138      0   100%
+[Tests with coverage] pipeline/core/pipeline.py                     224      2    99%
+[Tests with coverage] pipeline/core/ports.py                         37      0   100%
+[Tests with coverage] pipeline/core/queries.py                       93      5    95%
+[Tests with coverage] pipeline/core/scoring/__init__.py               0      0   100%
+[Tests with coverage] pipeline/core/scoring/claims.py                48      0   100%
+[Tests with coverage] pipeline/core/scoring/rules.py                109      0   100%
+[Tests with coverage] pipeline/core/scoring/scoring.py               56      0   100%
+[Tests with coverage] pipeline/core/scoring/verifier.py              14      0   100%
+[Tests with coverage] pipeline/core/skills.py                        20      0   100%
+[Tests with coverage] pipeline/core/snapshot/__init__.py              0      0   100%
+[Tests with coverage] pipeline/core/snapshot/extractor.py            45      1    98%
+[Tests with coverage] pipeline/core/snapshot/parsers.py             123      3    98%
+[Tests with coverage] pipeline/core/snapshot/store.py                33      0   100%
+[Tests with coverage] ---------------------------------------------------------------
+[Tests with coverage] TOTAL                                        1709     16    99%
+[Tests with coverage] Coverage XML written to file coverage.xml
+[Tests with coverage] Required test coverage of 60% reached. Total coverage: 99.06%
+[Tests with coverage] ======================= 839 passed, 1 warning in 38.60s ========================

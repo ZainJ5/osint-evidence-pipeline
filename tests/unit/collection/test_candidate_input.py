@@ -92,7 +92,7 @@ def test_resume_empty_rejected():  # BB-FR01-16
     rejects("resume_text", resume_text="")
 
 
-# RunConfig: BVA on max_retries [0, 3] and link_threshold [0, 1]
+# RunConfig: BVA on max_retries [0, 3] and link_threshold (0, 1] (0 excluded at M3, VV-AN-04)
 @pytest.mark.parametrize(
     ("max_retries", "valid"),
     [(-1, False), (0, True), (3, True), (4, False)],
@@ -108,10 +108,10 @@ def test_run_config_max_retries_boundaries(max_retries, valid):  # BB-FR01-17..2
 
 @pytest.mark.parametrize(
     ("threshold", "valid"),
-    [(-0.01, False), (0.0, True), (1.0, True), (1.01, False)],
-    ids=["BB-FR01-21", "BB-FR01-22", "BB-FR01-23", "BB-FR01-24"],
+    [(-0.01, False), (0.0, False), (0.01, True), (1.0, True), (1.01, False)],
+    ids=["BB-FR01-21", "BB-FR01-22", "BB-FR01-37", "BB-FR01-23", "BB-FR01-24"],
 )
-def test_run_config_link_threshold_boundaries(threshold, valid):  # BB-FR01-21..24
+def test_run_config_link_threshold_boundaries(threshold, valid):  # BB-FR01-21..24, 37
     if valid:
         assert RunConfig(link_threshold=threshold).link_threshold == threshold
     else:

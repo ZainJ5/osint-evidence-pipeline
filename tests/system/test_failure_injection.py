@@ -5,12 +5,12 @@ import pytest
 
 from pipeline.adapters.fakes import (
     FakeHttpClient,
-    FakeLLMProvider,
     HashingEmbedder,
     InMemoryBlobStore,
     in_memory_eraser,
     in_memory_repositories,
 )
+from pipeline.adapters.rule_claims import RuleBasedClaimProvider
 from pipeline.core.errors import ScoringError
 from pipeline.core.inputs import RunConfig
 from pipeline.core.models import ScoreReport
@@ -18,14 +18,14 @@ from pipeline.core.pipeline import PipelineRun
 from tests.helpers import fixture_routes
 
 
-class BrokenLLM(FakeLLMProvider):
+class BrokenLLM(RuleBasedClaimProvider):
     """Always answers with output that is not {'claims': [...]}."""
 
     def complete(self, prompt, schema):
         return {"unexpected": "shape"}
 
 
-class FlakyLLM(FakeLLMProvider):
+class FlakyLLM(RuleBasedClaimProvider):
     """Gives unusable output on its first call only, then behaves normally."""
 
     def __init__(self):
