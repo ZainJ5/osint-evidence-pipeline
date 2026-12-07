@@ -126,3 +126,35 @@ def test_eraser_removes_every_candidate_row_and_unshared_blobs(database, repos, 
     assert unshared_key not in blobs.objects
     assert mine.object_key == shared.object_key and shared.object_key in blobs.objects  # still used by the other
     assert repos["candidates"].get(other_candidate.id) is not None
+
+
+class _RacingBlobStore(InMemoryBlobStore):
+    """Runs `before_delete` once, just before the first blob delete."""
+
+    def __init__(self):
+        super().__init__()
+        self.before_delete = None
+
+    def delete(self, key: str) -> None:
+        hook, self.before_delete = self.before_delete, None
+        if hook is not None:
+            hook()
+        super().delete(key)
+
+
+def test_ins10_freeze_racing_the_eraser_keeps_the_other_candidates_blob(database, repos, uid):
+    blobs = _RacingBlobStore()
+    store = SnapshotStore(blobs, repos["snapshots"])
+    candidate, run, _, _ = seed(repos, uid)
+    other_candidate, other_run, _, _ = seed(repos, uid)
+    fetch = RawFetch("codeforces", "octo-dev", "codeforces/user.status", b'{"result": []}', NOW)
+    store.freeze(fetch, run.id, candidate.id)
+    frozen = []
+    # The other candidate freezes the same bytes after the eraser chose its keys, before it deletes the blobs.
+    blobs.before_delete = lambda: frozen.append(store.freeze(fetch, other_run.id, other_candidate.id))
+
+    PostgresEraser(database, blobs).delete_candidate(candidate.id)
+
+    assert repos["snapshots"].list_by(candidate_id=candidate.id) == []
+    _, payload = store.load(frozen[0].id)
+    assert payload == b'{"result": []}'
