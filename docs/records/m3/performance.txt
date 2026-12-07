@@ -1,0 +1,21 @@
+NFR-03 / QR-07 performance run. Command: pytest tests/stress/test_nfr03_performance.py -v -s
+Machine: Windows-10-10.0.22631-SP0 Intel64 Family 6 Model 142 Stepping 12, GenuineIntel, Python 3.11.7, numpy 2.2.6
+Collected 2026-12-06T20:22Z
+
+== BEFORE: pipeline/core/matching/vector_index.py from origin/main (e4b5c3d)
+tests/stress/test_nfr03_performance.py::test_fifty_repository_candidate_is_collected_within_five_minutes 106 fetches at 1 s each: 106.0 s of virtual time
+PASSED
+tests/stress/test_nfr03_performance.py::test_top_k_search_over_ten_thousand_vectors_is_under_300_ms top-10 over 10000 vectors: median 1785.8 ms, max 2433.8 ms
+FAILED
+        print(f"top-{K} over {VECTORS} vectors: median {statistics.median(timings):.1f} ms, max {max(timings):.1f} ms")
+>       assert statistics.median(timings) < SEARCH_BUDGET_MS  # V&V plan pass criterion: median of 20 runs
+E   assert 1785.7845999969868 < 300.0
+FAILED tests/stress/test_nfr03_performance.py::test_top_k_search_over_ten_thousand_vectors_is_under_300_ms
+======================== 1 failed, 1 passed in 38.53s =========================
+
+== AFTER: NumPy matrix product (64fee24)
+tests/stress/test_nfr03_performance.py::test_fifty_repository_candidate_is_collected_within_five_minutes 106 fetches at 1 s each: 106.0 s of virtual time
+PASSED
+tests/stress/test_nfr03_performance.py::test_top_k_search_over_ten_thousand_vectors_is_under_300_ms top-10 over 10000 vectors: median 4.9 ms, max 72.2 ms
+PASSED
+============================== 2 passed in 3.99s ==============================

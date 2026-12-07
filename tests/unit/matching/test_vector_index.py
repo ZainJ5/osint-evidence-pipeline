@@ -49,3 +49,15 @@ def test_empty_index_returns_nothing():
 def test_dimension_mismatch_is_a_matching_error():
     with pytest.raises(MatchingError):
         index_with(a=[1.0, 0.0]).search([1.0, 0.0, 0.0], k=1)
+
+
+def test_stored_vectors_of_different_dimensions_are_a_matching_error():
+    with pytest.raises(MatchingError):
+        index_with(a=[1.0, 0.0], b=[1.0, 0.0, 0.0]).search([1.0, 0.0], k=1)
+
+
+def test_search_after_upsert_sees_the_new_vector():
+    index = index_with(a=[1.0, 0.0])
+    index.search([1.0, 0.0], k=1)
+    index.upsert("b", [2.0, 0.0])
+    assert [node for node, _ in index.search([1.0, 0.0], k=2)] == ["a", "b"]

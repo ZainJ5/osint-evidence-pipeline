@@ -11,6 +11,7 @@ dependencies = [
     "fastapi==0.162.5",
     "uvicorn==0.54.0",
     "httpx==0.28.1",
+    "numpy==2.2.6",
     "psycopg[binary]==3.3.9",
     "minio==7.2.20",
     "python-multipart==0.0.32",

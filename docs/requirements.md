@@ -48,7 +48,7 @@ Team Lead/Integrator).
 | QR-04 | Fault tolerance | With one source returning 503, run finishes `partial`, other sources' evidence present, failure logged with code. | NFR-02 |
 | QR-05 | Recoverability | Restarting after a crash during extraction resumes from stored snapshots without re-fetching and gives the same evidence. | FR-06, FR-07, FR-14 |
 | QR-06 | Maturity | Zero open Critical/High defects at each milestone submission. | All |
-| QR-07 | Time behaviour | See NFR-03; measured with the profiling harness at M4. | NFR-03 |
+| QR-07 | Time behaviour | See NFR-03; measured at M3 by `tests/stress/test_nfr03_performance.py` (re-baselined from "M4", VV-AN-03). | NFR-03 |
 | QR-08 | Capacity | 20 candidates in one batch without rate-limit violation (stress test). | NFR-01 |
 | QR-09 | Modularity | `pipeline.core` imports nothing from `pipeline.adapters` or `pipeline.interface`; CI check. | Design |
 | QR-10 | Testability | ≥60 % line coverage of `pipeline.core`; every port has an in-memory fake. | NFR-04 |
