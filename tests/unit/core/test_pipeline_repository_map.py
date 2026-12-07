@@ -2,12 +2,12 @@ import pytest
 
 from pipeline.adapters.fakes import (
     FakeHttpClient,
-    FakeLLMProvider,
     HashingEmbedder,
     InMemoryBlobStore,
     in_memory_eraser,
     in_memory_repositories,
 )
+from pipeline.adapters.rule_claims import RuleBasedClaimProvider
 from pipeline.core.collection import factory
 from pipeline.core.errors import PipelineError
 from pipeline.core.inputs import RunConfig
@@ -24,7 +24,7 @@ def pipeline(monkeypatch):
         repos,
         blobs,
         FakeHttpClient({}),
-        FakeLLMProvider(),
+        RuleBasedClaimProvider(),
         in_memory_eraser(repos, blobs),
         HashingEmbedder(),
         RunConfig(min_interval_seconds=0.0),
