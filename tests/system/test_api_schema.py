@@ -5,6 +5,7 @@ from pathlib import Path
 
 import jsonschema
 import pytest
+from fastapi.encoders import jsonable_encoder
 from fastapi.testclient import TestClient
 
 from pipeline.adapters.fakes import (
@@ -133,3 +134,14 @@ def test_a_failing_dependency_is_reported_as_502_with_the_error_shape():
     with TestClient(create_app(pipeline, storage="memory")) as client:
         response = SchemaChecker(client).call("POST", "/runs", "/runs", 502, json=BODY)
     assert response.json()["code"] == "LLM_BAD_OUTPUT"
+
+
+def test_response_models_keep_every_field_the_queries_return(checker):
+    run_id = checker.call("POST", "/runs", "/runs", 200, json=BODY).json()["run_id"]
+    queries = checker.client.app.state.runtime.queries
+    detail = checker.call("GET", f"/runs/{run_id}", "/runs/{run_id}", 200).json()
+    assert detail == jsonable_encoder(queries.run_detail(run_id))
+    assert checker.call("GET", "/runs", "/runs", 200).json() == jsonable_encoder(queries.list_runs())
+    snapshot_id = detail["snapshots"][0]["id"]
+    raw = checker.call("GET", f"/snapshots/{snapshot_id}/raw", "/snapshots/{snapshot_id}/raw", 200).json()
+    assert raw == jsonable_encoder(queries.snapshot_raw(snapshot_id))
