@@ -66,13 +66,15 @@ Open http://localhost:8000/docs for the OpenAPI UI.
 | POST | `/runs` | Register a candidate and run the pipeline against a job requirement (FR-01..FR-13) |
 | GET | `/runs/{run_id}/report` | Show the explainable score report |
 | POST | `/runs/{run_id}/replay` | Recompute from stored snapshots with no network (FR-14) |
+| POST | `/runs/{run_id}/resume` | Finish a run interrupted after its snapshots were frozen, without fetching again (QR-05) |
 | DELETE | `/candidates/{candidate_id}` | Delete all data for a candidate (FR-16) |
 | POST | `/resumes/parse` | Upload a PDF/DOCX/TXT/MD resume; returns text, detected name, email, handles and claims |
 | POST | `/runs/start` | Start a run in the background (202), then poll `GET /runs/{run_id}` |
 | GET | `/runs`, `/runs/{run_id}` | Run list; full auditable run detail (accounts, snapshots, evidence, claims, matches, score) |
 | GET | `/snapshots/{snapshot_id}/raw` | Raw frozen response, SHA-256 verified on read |
 
-Full shapes: [docs/api-contract.md](docs/api-contract.md).
+Every error is `{"code": ..., "message": ...}`. Full shapes: [docs/api-contract.md](docs/api-contract.md); the
+schema published at `/openapi.json` is checked against every response by `tests/system/test_api_schema.py` (QR-16).
 
 ## Web UI
 

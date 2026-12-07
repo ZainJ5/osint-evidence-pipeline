@@ -1,10 +1,15 @@
-# REST API contract (v0.3) — shared by the backend and the `ui/` web app
+# REST API contract (v0.4) — shared by the backend and the `ui/` web app
 
 Base URL: `http://localhost:8000`. The Next.js app calls it through a rewrite (`/api/*` → `http://localhost:8000/*`),
 so the browser never needs CORS; the backend also allows `http://localhost:3000` via CORS for direct calls.
-All bodies are JSON unless stated. Timestamps are ISO-8601 UTC strings. Errors from the domain are
-`{"code": "<ERROR_CODE>", "message": "<text>"}` with 422 (validation), 404 (`*_NOT_FOUND`), 409 (`JOB_CONFLICT`,
-`HASH_MISMATCH`) or 502 (other pipeline errors).
+All bodies are JSON unless stated. Timestamps are ISO-8601 UTC strings. Every error response, including a
+malformed request body, is `ErrorOut`: `{"code": "<ERROR_CODE>", "message": "<text>"}`, with 422 (validation,
+`VALIDATION_ERROR` for a body that does not match the schema), 404 (`*_NOT_FOUND`), 409 (`JOB_CONFLICT`,
+`HASH_MISMATCH`, `RUN_IN_PROGRESS`) or 502 (other pipeline errors, e.g. `LLM_BAD_OUTPUT`).
+
+Since v0.4 every endpoint declares its response model and its error statuses, so `GET /openapi.json` publishes a
+complete schema. `tests/system/test_api_schema.py` validates every success and error response against it with
+`jsonschema` (QR-16).
 
 ## Resume intake
 
@@ -92,6 +97,14 @@ derived from it (or `finished`).
 ### `POST /runs/{run_id}/replay` → `{"report": {...}, "evidence_identical": true, "score_identical": true}`
 Recomputes from stored snapshots and the stored claims; no network, nothing written (FR-14).
 
-### `GET /runs/{run_id}/report` — unchanged. `DELETE /candidates/{candidate_id}` → 204 (FR-16).
+### `POST /runs/{run_id}/resume` → the score report (same shape as `GET /runs/{run_id}/report`)
+Finishes a run that stopped after its snapshots were frozen (status `running` after a crash, or `failed` in a later
+stage), from the stored snapshots only: nothing is fetched, and claims already stored for the run are reused (QR-05).
+404 `RUN_NOT_FOUND`; 409 `RUN_IN_PROGRESS` if this process is still running it; 422 `RUN_NOT_RESUMABLE` if the run
+finished or never froze its snapshots; 502 if a later stage fails again (the run is then `failed` and can be resumed
+once more).
+
+### `GET /runs/{run_id}/report` → the score report; 404 `REPORT_NOT_FOUND` if the run has none yet.
+`DELETE /candidates/{candidate_id}` → 204 (FR-16); 404 `CANDIDATE_NOT_FOUND`.
 
 ### `GET /health` → `{"status": "ok", "storage": "postgres|memory", "extractor": "rule-based|claude"}`

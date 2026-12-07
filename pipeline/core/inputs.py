@@ -72,6 +72,8 @@ class RunConfig:
 
     def __post_init__(self):
         _check_number("link_threshold", self.link_threshold, 0.0, 1.0)
+        if self.link_threshold == 0.0:  # 0 would link an account with no matching signal at all (VV-AN-04)
+            raise ValidationError("link_threshold must be greater than 0", context={"field": "link_threshold"})
         _check_number("min_interval_seconds", self.min_interval_seconds, 0.0)
         _check_int("max_requests_per_source", self.max_requests_per_source, 1)
         _check_int("max_retries", self.max_retries, 0, 3)

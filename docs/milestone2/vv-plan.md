@@ -175,7 +175,7 @@ and passes; **Partial** = only part of the requirement is verified; **Open** = n
 | FR-08 | T, I | U, S | `tests/unit/identity/` (signals, resolver), WB-IDN-01…05, inspection INS-09 test | Pass |
 | FR-09 | T | U, S | `test_resolver.py::test_threshold_boundary`, WB-IDN-02/06/07, `tests/blackbox/test_bb_identity.py`, `tests/system/test_pipeline_system.py::test_unlinked_account_evidence_is_excluded` | Pass |
 | FR-10 | T | U | `tests/unit/matching/test_skill_normalizer.py`, `test_requirement_matcher.py`, `tests/blackbox/test_bb_matching.py` | Pass |
-| FR-11 | T; D (M3) | U; Acc | `tests/unit/scoring/test_claims.py` (deterministic fake LLM) | Partial — verified with the fake only; real-résumé extraction validated by QR-01 in M3 |
+| FR-11 | T; D (M3) | U; Acc | `tests/unit/scoring/test_claims.py`, `tests/unit/adapters/test_rule_claims.py` (deterministic `RuleBasedClaimProvider`, the production default), `test_claude_llm.py` (SDK mocked) | Partial — verified with the deterministic extractor; real-résumé extraction accuracy is QR-01 |
 | FR-12 | T, I | U, S | `test_skill_rule.py`, `test_rating_rule.py`, `test_verifier.py`, WB-SCO-01…05, INS-05 tests, `tests/blackbox/test_bb_verification.py` | Pass |
 | FR-13 | T | U, S | `tests/unit/scoring/test_scoring.py`, WB-SCO-06…11, INS-08 tests, `tests/blackbox/test_bb_scoring.py`, system report test | Pass |
 | FR-14 | T | S, Int | `test_pipeline_system.py::test_replay_*` (3), `tests/integration/test_pipeline_postgres.py`, INS-03/INS-06 tests, `tests/blackbox/test_bb_replay.py` | Pass |
@@ -190,7 +190,7 @@ and passes; **Partial** = only part of the requirement is verified; **Open** = n
 | NFR-07 | T | S | `test_pipeline_system.py::test_replay_reproduces_evidence_and_score_without_network` | Pass |
 | NFR-08 | A, I | — | CI grep for selenium/playwright; inspection of collector URLs (official REST/GraphQL endpoints) | Pass |
 | QR-01 | D, A | Acc | labelled corpus | Open — M3 (section 4.5) |
-| QR-02 | A | — | this matrix: 15 of 15 Must FRs have ≥1 passing traced test (FR-11 only with the fake LLM) | Partial — final RTM due M3 |
+| QR-02 | A | — | this matrix: 15 of 15 Must FRs have ≥1 passing traced test (FR-11 with the deterministic extractor) | Partial — final RTM: SE431 M3 report §3 |
 | QR-03 | T | U, S | `test_scoring.py::test_every_positive_component_cites_evidence`, `test_pipeline_system.py::test_every_cited_evidence_node_resolves_to_a_snapshot_of_the_run` | Pass |
 | QR-04 | T | S | `test_pipeline_system.py::test_one_source_failing_gives_partial_run_with_other_evidence` | Pass |
 | QR-05 | T | S | replay without network (FR-14 tests) covers "no re-fetch, same evidence" | Partial — crash-and-restart during extraction not tested (M3) |
@@ -276,3 +276,24 @@ helpers `_check_number` / `_check_int` in `pipeline/core/inputs.py`.
 | Few consenting candidates / privacy of real profiles | QR-01 corpus too small or unusable | Start consent collection at W13 − 18 days; team members' own profiles as fallback; delete data after validation (FR-16) |
 | Concurrent edits during M2 (fixes landed while V&V ran) | Records go stale | Every record file starts with the command and timestamp; records re-generated after the last fix before submission |
 | Same people build and verify | Blind spots | Cross-member assignment and external inspector (section 5) |
+
+## 11. Status at M3 (2026-12-07)
+
+Outcome of each section 9 task on the final integration build. Evidence is in `docs/records/m3/` and the SE431 M3
+report.
+
+| Task (section 9) | Result | Evidence |
+|---|---|---|
+| Feature branches, branch protection, CI with gitleaks | Done. CI fixed by PR #72 (2026-11-22); protection with one non-author approval, code owners and the `test` check; gitleaks green on every run since | `docs/milestone3/scm-audit.md` |
+| Close VV-AN-02…04, re-baseline QR-07 | Done. VV-AN-02: `Collector._fetch` raises `NO_ATTEMPT` instead of `raise None` (PR #73). VV-AN-03: QR-07 re-baselined to M3 in `requirements.md`. VV-AN-04: `RunConfig` rejects `link_threshold = 0` (BB-FR01-22, BB-FR01-37) | `pipeline/core/inputs.py:75`, `tests/unit/collection/test_candidate_input.py` |
+| Stress test 20× in CI (VV-AN-01) | Done. The stress test runs in every CI job: 150 green runs from 2026-11-20 to 2026-12-07, and none of the 18 failed runs failed in a stress test (they failed in Ruff, MinIO start-up or other tests) | `docs/records/m3/stress-ci-runs.txt` |
+| Consent forms, 10 consenting profiles | **Not done** | QR-01 stays open (SE431 M3 report, risk R-03) |
+| Double labelling, κ | **Not done** (depends on the corpus) | as above |
+| Performance harness, recoverability test | Done; both found a defect. NFR-03: search median 1,786 ms, fixed to 4.9 ms (M3-DEF-01). QR-05: an interrupted run could not be resumed (M3-DEF-02), fixed with `PipelineRun.resume` | `docs/records/m3/performance.txt`, `tests/system/test_recovery.py`, `tests/integration/test_pipeline_postgres.py` |
+| Response-schema validation | Done; found M3-DEF-03 (empty schemas, two error shapes), fixed | `tests/system/test_api_schema.py` |
+| White-box extension | Done, plus `PipelineRun.resume`; 100 % branch coverage of all five functions. `RatingClaimRule.verify` is V(G) = 4, not 6 (the M2 refactoring moved the threshold logic into `_threshold_label`) | `docs/milestone3/whitebox-test-design-m3.md`, `docs/records/m3/whitebox-coverage.txt` |
+| Corpus run, confusion matrix | **Not done** (no corpus) | QR-01 open |
+| Demo with consenting candidates, outside reader | Demo script rehearsed on a public profile (`docs/milestone3/demo.md`); the outside-reader review is **not done** | SE431 M3 report §6 |
+| Final RTM, defects, coverage and static analysis into `docs/records/m3/` | Done | SE431 M3 report; `docs/records/m3/` |
+
+Section 10 follow-up: the MinIO image is now pinned by digest in `docker-compose.yml` and CI.

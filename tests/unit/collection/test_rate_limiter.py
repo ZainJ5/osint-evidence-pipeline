@@ -143,3 +143,30 @@ def test_limiter_can_be_reused_across_event_loops():
 
     asyncio.run(burst())
     asyncio.run(burst())
+
+
+async def test_a_caller_cancelled_while_waiting_for_its_turn_gives_its_slot_back():
+    """Without the release in __aenter__, one cancelled request would hold the only slot and block the source."""
+    clock = FakeClock()
+    waiting_for_turn = asyncio.Event()
+
+    async def sleep_until_cancelled(_delay):
+        waiting_for_turn.set()
+        await asyncio.Event().wait()
+
+    limiter = RateLimiter(max_concurrent=1, min_interval=5.0, clock=clock, sleep=sleep_until_cancelled)
+    async with limiter:
+        pass
+    waiter = asyncio.create_task(limiter.__aenter__())
+    await waiting_for_turn.wait()
+    waiter.cancel()
+    with pytest.raises(asyncio.CancelledError):
+        await waiter
+
+    clock.now += 5.0
+
+    async def next_request() -> float:
+        async with limiter:
+            return clock.now
+
+    assert await asyncio.wait_for(next_request(), timeout=1) == 5.0

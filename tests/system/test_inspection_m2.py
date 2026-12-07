@@ -9,7 +9,8 @@ from urllib.parse import urlsplit
 
 import pytest
 
-from pipeline.adapters.fakes import FakeHttpClient, FakeLLMProvider, HashingEmbedder, in_memory_eraser
+from pipeline.adapters.fakes import FakeHttpClient, HashingEmbedder, in_memory_eraser
+from pipeline.adapters.rule_claims import RuleBasedClaimProvider
 from pipeline.core.errors import ValidationError
 from pipeline.core.inputs import JobRequirementInput, RunConfig
 from pipeline.core.pipeline import PipelineRun
@@ -20,7 +21,9 @@ JITTER = 0.005  # the fake records the call a few microseconds after the limiter
 
 
 def _pipeline(repos, blobs, http, config):
-    return PipelineRun(repos, blobs, http, FakeLLMProvider(), in_memory_eraser(repos, blobs), HashingEmbedder(), config)
+    return PipelineRun(
+        repos, blobs, http, RuleBasedClaimProvider(), in_memory_eraser(repos, blobs), HashingEmbedder(), config
+    )
 
 
 async def test_ins01_concurrent_runs_share_one_rate_limiter_per_source(system, candidate, job):
@@ -79,6 +82,7 @@ async def test_ins06_replay_compares_components_not_only_the_total(system, candi
     pipeline, repos, _, _ = system
     report = await pipeline.execute(candidate, job)
     altered = dataclasses.replace(report, components=tuple(reversed(report.components)) + report.components[:1])
+    repos.score_reports.remove_where(run_id=report.run_id)  # stored reports are insert-only: replace it on purpose
     repos.score_reports.add(altered)  # same total, different explanation
 
     result = await pipeline.replay(report.run_id)

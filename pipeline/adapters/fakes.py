@@ -7,8 +7,7 @@ import re
 import time
 from json import dumps
 
-from pipeline.core.errors import CollectionError
-from pipeline.core.ports import BlobStore, CandidateEraser, Embedder, HttpClient, HttpResponse, LLMProvider, Repository
+from pipeline.core.ports import BlobStore, CandidateEraser, Embedder, HttpClient, HttpResponse, Repository
 
 
 class FakeHttpClient(HttpClient):
@@ -40,16 +39,6 @@ class FakeHttpClient(HttpClient):
         return route
 
 
-class OfflineHttpClient(HttpClient):
-    """Used during replay (FR-14): any network call is a bug."""
-
-    async def get(self, url: str, params: dict | None = None) -> HttpResponse:
-        raise CollectionError("network access attempted during replay", code="NETWORK_DISABLED", context={"url": url})
-
-    async def post(self, url: str, json: dict) -> HttpResponse:
-        raise CollectionError("network access attempted during replay", code="NETWORK_DISABLED", context={"url": url})
-
-
 class InMemoryBlobStore(BlobStore):
     """Dict-backed BlobStore for tests and offline replay."""
 
@@ -69,14 +58,20 @@ class InMemoryBlobStore(BlobStore):
 
 
 class InMemoryRepository(Repository):
-    """Stores frozen dataclasses by their `id` attribute (or a key function)."""
+    """Stores frozen dataclasses by their `id` attribute (or a key function).
 
-    def __init__(self, key=lambda item: item.id):
+    Insert-only like the PostgreSQL tables: re-adding an id keeps the stored item, unless `upsert` (runs only).
+    """
+
+    def __init__(self, key=lambda item: item.id, upsert: bool = False):
         self._items: dict[str, object] = {}
         self._key = key
+        self.upsert = upsert
 
     def add(self, item) -> None:
-        self._items[self._key(item)] = item
+        key = self._key(item)
+        if self.upsert or key not in self._items:
+            self._items[key] = item
 
     def get(self, item_id: str):
         return self._items.get(item_id)
@@ -102,76 +97,11 @@ class InMemoryEraser(CandidateEraser):
         mine = self.snapshots.list_by(candidate_id=candidate_id)
         others = {s.object_key for s in self.snapshots.list_by() if s.candidate_id != candidate_id}
         for snap in mine:
-            if snap.object_key not in others:  # blobs are content-addressed and may be shared
+            if snap.object_key not in others:  # keys frozen before INS-10 was fixed may be shared
                 self.blob_store.delete(snap.object_key)
         for repo in [self.snapshots, *self.owned]:
             repo.remove_where(candidate_id=candidate_id)
         self.candidates.remove_where(id=candidate_id)
-
-
-CLAIM_PATTERNS = [
-    # "3 years of Python", "2+ yrs experience with Django"
-    (
-        re.compile(
-            r"(\d+(?:\.\d+)?)\+?\s*(?:years?|yrs?)\s+(?:of\s+)?(?:experience\s+(?:with|in)\s+)?"
-            r"([A-Za-z][\w+#\-]*(?:\.[A-Za-z]+)?)",
-            re.I,
-        ),
-        "skill_years",
-    ),
-    # "Codeforces rating 1600", "rated 1600 on Codeforces"
-    (re.compile(r"(codeforces|leetcode)\s+rating\s+(?:of\s+)?(\d{3,4})", re.I), "rating"),
-    (re.compile(r"rated\s+(\d{3,4})\s+on\s+(codeforces|leetcode)", re.I), "rating_rev"),
-    # "Skills: Python, Go, Docker"
-    (re.compile(r"skills?\s*:\s*([^\n.]+)", re.I), "skill_list"),
-]
-
-
-class FakeLLMProvider(LLMProvider):
-    """Deterministic stand-in for the LLM: rule-based claim extraction from resume text.
-
-    Same prompt in -> same output out, which is what makes tests and replay reproducible (R-02).
-    """
-
-    def complete(self, prompt: str, schema: dict) -> dict:
-        claims: list[dict] = []
-        seen = set()
-
-        def add(claim: dict) -> None:
-            key = (claim["kind"], claim["subject"].lower())
-            if key not in seen:
-                seen.add(key)
-                claims.append(claim)
-
-        for pattern, kind in CLAIM_PATTERNS:
-            for m in pattern.finditer(prompt):
-                if kind == "skill_years":
-                    add(
-                        {"text": m.group(0).strip(), "kind": "skill", "subject": m.group(2), "years": float(m.group(1))}
-                    )
-                elif kind == "rating":
-                    add(
-                        {
-                            "text": m.group(0).strip(),
-                            "kind": "rating",
-                            "subject": m.group(1).lower(),
-                            "rating": int(m.group(2)),
-                        }
-                    )
-                elif kind == "rating_rev":
-                    add(
-                        {
-                            "text": m.group(0).strip(),
-                            "kind": "rating",
-                            "subject": m.group(2).lower(),
-                            "rating": int(m.group(1)),
-                        }
-                    )
-                else:
-                    for skill in re.split(r"[,;/]| and ", m.group(1)):
-                        if skill.strip():
-                            add({"text": skill.strip(), "kind": "skill", "subject": skill.strip()})
-        return {"claims": claims}
 
 
 class HashingEmbedder(Embedder):
@@ -203,7 +133,7 @@ def in_memory_repositories():
     return Repositories(
         candidates=InMemoryRepository(),
         job_requirements=InMemoryRepository(),
-        runs=InMemoryRepository(),
+        runs=InMemoryRepository(upsert=True),
         source_accounts=InMemoryRepository(key=lambda a: f"{a.run_id}:{a.source}:{a.handle}"),
         snapshots=InMemoryRepository(),
         evidence_nodes=InMemoryRepository(),

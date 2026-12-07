@@ -39,6 +39,7 @@ class RunRecord:
     config: dict = field(default_factory=dict)
     failures: tuple[tuple[str, str], ...] = ()
     replay_of: str | None = None
+    collected_at: datetime | None = None  # set once every snapshot is frozen: the run can be resumed (QR-05)
 
 
 # M1 Source Collection

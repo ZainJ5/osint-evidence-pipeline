@@ -27,6 +27,7 @@ dev = [
     "pytest-cov==7.1.0",
     "ruff==0.17.5",
     "pylint==4.1.4",
+    "jsonschema==4.26.0",
 ]
 
 [tool.setuptools.packages.find]
@@ -62,4 +63,10 @@ py-version = "3.10"
 max-line-length = 120
 
 [tool.pylint."messages control"]
-disable = ["missing-function-docstring", "too-few-public-methods", "too-many-arguments", "too-many-positional-arguments", "too-many-instance-attributes"]
+disable = ["missing-function-docstring", "too-few-public-methods"]
+
+[tool.pylint.design]
+# CAPA-SA-5: limits at the current largest values (PipelineRun) instead of disabling the checks, so growth is flagged.
+max-args = 10
+max-positional-arguments = 8
+max-attributes = 14

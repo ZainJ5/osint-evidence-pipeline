@@ -1,0 +1,25 @@
+# Recorded 2026-12-07 15:42 UTC. VV-AN-01 follow-up: the stress tests (tests/stress) run inside the CI "Tests with coverage" step of every run.
+$ gh run list --workflow CI --limit 400 --json conclusion,createdAt -q 'map(select(.createdAt >= "2026-11-20")) | group_by(.conclusion) | map({c: .[0].conclusion, n: length})'
+[{"c":"failure","n":18},{"c":"success","n":150}]
+
+# Failed runs: the step that failed and any failing test (gh run view ID --json jobs; gh run view ID --log-failed | grep FAILED)
+47853658115 2026-12-07 feature/m3-s2-inject-collaborators b33728d | step: Ruff format | no failing test
+47853640685 2026-12-07 feature/m3-s2-inject-collaborators b33728d | step: Ruff format | no failing test
+47849640030 2026-12-07 chore/m3-final-integration 9c5d09f | step: Tests with coverage | FAILED tests/integration/test_postgres.py::test_eraser_keeps_a_key_shared_with_another_candidate_before_ins10 FAILED tests/unit/adapters/test_repository_contract.py::TestInMemoryInsertOnlyRepository::test_a_different_item_under_an_existing_id_keeps_the_first FAILED tests/unit/adapters/test_repository_contract.py::test_in_memory_repositories_use_the_same_mode_as_their_postgres_table 
+47784229031 2026-12-07 feature/m3-s2-inject-collaborators 66ab353 | step: Ruff lint | no failing test
+47783727447 2026-12-07 feature/m3-s2-inject-collaborators 66ab353 | step: Ruff lint | no failing test
+47704443804 2026-12-06 docs/m3-se423-report bcfcd0b | step: Ruff format | no failing test
+47704432697 2026-12-06 docs/m3-se423-report bcfcd0b | step: Ruff format | no failing test
+47697578910 2026-12-06 docs/m2-ai-usage-log ee685e6 | step: Ruff format | no failing test
+47697573343 2026-12-06 docs/m2-ai-usage-log ee685e6 | step: Ruff format | no failing test
+47533056240 2026-12-05 feature/m3-repository-contract 01c65c5 | step: Ruff lint | no failing test
+47532773309 2026-12-05 feature/m3-repository-contract 01c65c5 | step: Ruff lint | no failing test
+47442985095 2026-12-04 feature/m3-failure-injection c3df2f1 | step: Ruff lint | no failing test
+47438964860 2026-12-04 feature/m3-s2-inject-collaborators 5236bb3 | step: Ruff lint | no failing test
+47434368914 2026-12-04 feature/m3-s1-repository-map f94057b | step: Ruff lint | no failing test
+47431044510 2026-12-04 feature/m3-s1-repository-map f94057b | step: Ruff lint | no failing test
+45041029494 2026-11-22 chore/m2-port-docstrings bede61c | step: Ruff lint | no failing test
+45038105320 2026-11-22 docs/m2-se431-corrections 6352014 | step: Start MinIO | no failing test
+45028684168 2026-11-22 chore/m2-scm-files 3402abd | step: none recorded | no failing test
+
+Result: no failed run failed in tests/stress.
