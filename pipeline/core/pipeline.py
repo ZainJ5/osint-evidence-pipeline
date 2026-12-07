@@ -114,6 +114,7 @@ class PipelineRun:
         embedder: Embedder | None = None,
         config: RunConfig | None = None,
         scoring: ScoringStrategy | None = None,
+        *,
         matcher: RequirementMatcher | None = None,
         verifier: ClaimVerifier | None = None,
     ):
