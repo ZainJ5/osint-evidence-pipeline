@@ -2,6 +2,7 @@
 
 import asyncio
 import time
+import weakref
 
 from pipeline.core.errors import ValidationError
 
@@ -18,8 +19,8 @@ class RateLimiter:
         self._min_interval = min_interval
         self._clock = clock
         self._sleep = sleep
-        self._semaphore = asyncio.Semaphore(max_concurrent)
-        self._lock = asyncio.Lock()
+        # asyncio primitives bind to the first loop they wait on, so each running loop gets its own pair.
+        self._primitives_by_loop: weakref.WeakKeyDictionary = weakref.WeakKeyDictionary()
         self._last_start: float | None = None
 
     @property
@@ -30,18 +31,27 @@ class RateLimiter:
     def min_interval(self) -> float:
         return self._min_interval
 
+    def _primitives(self) -> tuple[asyncio.Semaphore, asyncio.Lock]:
+        loop = asyncio.get_running_loop()
+        pair = self._primitives_by_loop.get(loop)
+        if pair is None:
+            pair = (asyncio.Semaphore(self._max_concurrent), asyncio.Lock())
+            self._primitives_by_loop[loop] = pair
+        return pair
+
     async def __aenter__(self):
-        await self._semaphore.acquire()
+        semaphore, lock = self._primitives()
+        await semaphore.acquire()
         try:
-            async with self._lock:
+            async with lock:
                 await self._wait_for_turn()
         except BaseException:
-            self._semaphore.release()
+            semaphore.release()
             raise
         return self
 
     async def __aexit__(self, exc_type, exc, tb):
-        self._semaphore.release()
+        self._primitives()[0].release()
 
     async def _wait_for_turn(self) -> None:
         now = self._clock()
