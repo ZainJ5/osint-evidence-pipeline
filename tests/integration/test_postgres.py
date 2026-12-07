@@ -1,3 +1,4 @@
+import dataclasses
 from datetime import datetime, timezone
 
 import pytest
@@ -104,16 +105,15 @@ def test_snapshot_insert_violating_foreign_key_raises_snapshot_error(repos, uid)
     assert err.value.code == "DB_ERROR"
 
 
-def test_eraser_removes_every_candidate_row_and_unshared_blobs(database, repos, uid):
+def test_eraser_removes_every_candidate_row_and_its_blobs(database, repos, uid):
     blobs = InMemoryBlobStore()
     candidate, run, snapshot, _ = seed(repos, uid)
     store = SnapshotStore(blobs, repos["snapshots"])
-    mine = store.freeze(RawFetch("github", "octo-dev", "github/user", b'{"only": "mine"}', NOW), run.id, candidate.id)
+    same_bytes = RawFetch("github", "octo-dev", "github/user", b'{"same": "bytes"}', NOW)
+    mine = store.freeze(same_bytes, run.id, candidate.id)
     other_candidate, other_run, _, _ = seed(repos, uid)
-    shared = store.freeze(
-        RawFetch("github", "octo-dev", "github/user", b'{"only": "mine"}', NOW), other_run.id, other_candidate.id
-    )
-    unshared_key = store.freeze(
+    theirs = store.freeze(same_bytes, other_run.id, other_candidate.id)
+    leetcode_key = store.freeze(
         RawFetch("leetcode", "octo-dev", "leetcode/profile", b'{"me": 1}', NOW), run.id, candidate.id
     ).object_key
 
@@ -123,9 +123,25 @@ def test_eraser_removes_every_candidate_row_and_unshared_blobs(database, repos, 
     for name in ["runs", "snapshots", "evidence_nodes"]:
         assert repos[name].list_by(candidate_id=candidate.id) == []
     assert repos["snapshots"].get(snapshot.id) is None
-    assert unshared_key not in blobs.objects
-    assert mine.object_key == shared.object_key and shared.object_key in blobs.objects  # still used by the other
+    assert mine.object_key not in blobs.objects and leetcode_key not in blobs.objects
+    assert theirs.object_key in blobs.objects  # same bytes, but the other candidate's own blob
     assert repos["candidates"].get(other_candidate.id) is not None
+
+
+def test_eraser_keeps_a_key_shared_with_another_candidate_before_ins10(database, repos, uid):
+    """Keys frozen before the INS-10 fix were shared between candidates; the eraser must still keep them."""
+    blobs = InMemoryBlobStore()
+    candidate, _, snapshot, _ = seed(repos, uid)
+    other_candidate, _, other_snapshot, _ = seed(repos, uid)
+    legacy_key = f"snapshots/github/{snapshot.sha256}"
+    repos["snapshots"].add(dataclasses.replace(snapshot, id=uid("legacy"), object_key=legacy_key))
+    repos["snapshots"].add(dataclasses.replace(other_snapshot, id=uid("legacy"), object_key=legacy_key))
+    blobs.put(legacy_key, b"[]")
+
+    PostgresEraser(database, blobs).delete_candidate(candidate.id)
+
+    assert legacy_key in blobs.objects
+    assert [s.object_key for s in repos["snapshots"].list_by(candidate_id=other_candidate.id)].count(legacy_key) == 1
 
 
 class _RacingBlobStore(InMemoryBlobStore):

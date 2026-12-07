@@ -32,7 +32,9 @@ class SnapshotStore:
             source=raw.source,
             handle=raw.handle,
             endpoint=raw.endpoint,
-            object_key=f"snapshots/{raw.source}/{sha256}",
+            # Content-addressed per candidate: runs and endpoints of one candidate share a blob, two candidates
+            # never do, so deleting one candidate cannot remove a blob another one just froze (INS-10).
+            object_key=f"snapshots/{candidate_id}/{raw.source}/{sha256}",
             sha256=sha256,
             fetched_at=raw.fetched_at,
             size=len(raw.payload),

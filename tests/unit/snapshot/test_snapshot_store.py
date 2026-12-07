@@ -10,7 +10,7 @@ def test_freeze_hashes_payload_and_stores_blob(store, blobs, make_raw):
     snap = store.freeze(make_raw("github", "github/user", b'{"login": "octo-dev"}'), "run-1", "cand-1")
     digest = hashlib.sha256(b'{"login": "octo-dev"}').hexdigest()
     assert snap.sha256 == digest
-    assert snap.object_key == f"snapshots/github/{digest}"
+    assert snap.object_key == f"snapshots/cand-1/github/{digest}"
     assert snap.size == len(b'{"login": "octo-dev"}')
     assert (snap.run_id, snap.candidate_id, snap.handle) == ("run-1", "cand-1", "octo-dev")
     assert blobs.get(snap.object_key) == b'{"login": "octo-dev"}'

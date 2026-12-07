@@ -91,7 +91,7 @@ class InMemoryEraser(CandidateEraser):
         mine = self.snapshots.list_by(candidate_id=candidate_id)
         others = {s.object_key for s in self.snapshots.list_by() if s.candidate_id != candidate_id}
         for snap in mine:
-            if snap.object_key not in others:  # blobs are content-addressed and may be shared
+            if snap.object_key not in others:  # keys frozen before INS-10 was fixed may be shared
                 self.blob_store.delete(snap.object_key)
         for repo in [self.snapshots, *self.owned]:
             repo.remove_where(candidate_id=candidate_id)
