@@ -115,7 +115,7 @@ class PipelineRun:
         config: RunConfig | None = None,
         scoring: ScoringStrategy | None = None,
         matcher: RequirementMatcher | None = None,  # injectable, defaults to the standard matcher
-        verifier: ClaimVerifier | None = None,      # injectable, defaults to the standard rules
+        verifier: ClaimVerifier | None = None,  # injectable, defaults to the standard rules
     ):
         self._repos = repos
         self._http = http
