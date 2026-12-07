@@ -76,7 +76,7 @@ at `ee6582a`, which integrates #76, #79, #84, #94 and the remaining M3 work (fin
 | SCM-01 | Closed: corrective action verified (C1) |
 | SCM-02 | Closed: `m3-baseline` tags a merge commit whose CI run is green (C5) |
 | SCM-03 | Closed: #57 closed with a reference to #72; #59, #60, #62 close with the final pull request |
-| SCM-04 | Closed: #76 is marked merged through the final pull request. #79's only commit (`0d5c9ff`) is in `m3-baseline` through it; the PR has no remaining diff |
+| SCM-04 | Closed: #76 is marked merged through the final pull request. #79's only commit (`0d5c9ff`) is in `m3-baseline` through it; #79 itself was merged later the same day (`d51bdc4`, no remaining diff) |
 | SCM-05 | **Open**: "Automatically delete head branches" is still off; it needs the repository owner to switch it on in Settings |
 | SCM-06 (new, Low) | Secret scan covered only new commits, so the SQAP and this audit overstated the control. Closed: full-history scan added and passed (C4) |
 | SCM-07 (new, Low) | SQAP §6.1 requires a linked issue (`Closes #n`) on every pull request. Of the 16 PRs merged since protection, 2 close an issue (#77 → #49, #81 → #80). Command: `gh pr list --state merged --json number,closingIssuesReferences`. Corrective action: the final pull request closes the issues it resolves (#48, #59, #60, #62, #89–#92). Preventive action: reviewers check the template's "linked issue" item before approving. Open: compliance can only be shown on later pull requests |

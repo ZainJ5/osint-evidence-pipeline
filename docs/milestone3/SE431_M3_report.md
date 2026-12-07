@@ -190,7 +190,7 @@ The audit in [`scm-audit.md`](scm-audit.md) was re-run on 2026-12-07 (§5 of tha
 | SCM-01 | Direct pushes and unreviewed PRs during M2 | Closed: no direct push since 2026-11-20; every PR merged since protection had a non-author approval | `git log --first-parent`, GQM data |
 | SCM-02 | `m2-baseline` tags a red commit | Closed: `m3-baseline` tags the merge commit of #95 (`d64b6f0`), tagged after that commit's CI run passed; the run is linked in the SE423 M3 report §5 | CI run 47865994193 |
 | SCM-03 | Issue records out of date (#57–#62) | Closed: #57 closed with its PR; #58 and #61 closed; #59, #60 and #62 close with the final PR | `gh issue list` |
-| SCM-04 | M2 PRs #76 and #79 open | Closed: #76 is marked merged through the final PR. #79's only commit (`0d5c9ff`) is in `m3-baseline` through the final PR; the PR has no remaining diff | final PR |
+| SCM-04 | M2 PRs #76 and #79 open | Closed: #76 is marked merged through the final PR. #79's only commit (`0d5c9ff`) is in `m3-baseline` through the final PR; #79 itself was merged later the same day (`d51bdc4`, no remaining diff) | final PR, #79 |
 | SCM-05 | Merged branches are not deleted automatically | **Open**: the repository setting "Automatically delete head branches" must be switched on by the owner in Settings | — |
 | SCM-06 (new) | The secret scan covered only new commits, not the full history the SQAP claimed | Closed: manual and weekly full-history scans added; first run scanned 109 commits, no leaks | `secret-scan-full-history.txt` |
 | SCM-07 (new) | Only 2 of 16 PRs merged since protection close a linked issue (SQAP §6.1) | Open: the final PR closes its issues; reviewers check the template item from now on | `gh pr list --json closingIssuesReferences` |
