@@ -1,4 +1,4 @@
-# Recorded 2026-12-07 20:33 Pakistan Standard Time on Windows 11, Python 3.11.7, commit 7c0d3f5
+# Recorded 2026-12-07 20:55 Pakistan Standard Time on Windows 11, Python 3.11.7, commit ee6582a
 # The 52 referenced black-box cases (BB-*-Rnn), same node ids as docs/records/m2/blackbox-referenced-run.txt
 $ python -m pytest <node ids> -q -rA
 ....................................................                     [100%]
@@ -11,15 +11,15 @@ $ python -m pytest <node ids> -q -rA
 =================================== PASSES ====================================
 _________________ test_unlinked_account_evidence_is_excluded __________________
 ---------------------------- Captured stderr call -----------------------------
-{"level": "INFO", "logger": "pipeline.run", "event": "run_started", "run_id": "10a16a00-12c0-492c-b963-f105bfbc1f98", "candidate_id": "16759c7a-8d42-454a-84f0-727577fba6f7", "sources": ["codeforces"]}
-{"level": "INFO", "logger": "pipeline.run", "event": "stage_done", "run_id": "10a16a00-12c0-492c-b963-f105bfbc1f98", "candidate_id": "16759c7a-8d42-454a-84f0-727577fba6f7", "stage": "collect", "fetches": 3, "failures": []}
-{"level": "INFO", "logger": "pipeline.run", "event": "stage_done", "run_id": "10a16a00-12c0-492c-b963-f105bfbc1f98", "candidate_id": "16759c7a-8d42-454a-84f0-727577fba6f7", "stage": "freeze", "snapshots": 3}
-{"level": "INFO", "logger": "pipeline.run", "event": "stage_done", "run_id": "10a16a00-12c0-492c-b963-f105bfbc1f98", "candidate_id": "16759c7a-8d42-454a-84f0-727577fba6f7", "stage": "extract", "nodes": 3}
-{"level": "INFO", "logger": "pipeline.run", "event": "stage_done", "run_id": "10a16a00-12c0-492c-b963-f105bfbc1f98", "candidate_id": "16759c7a-8d42-454a-84f0-727577fba6f7", "stage": "resolve", "linked": [], "kept_nodes": 0}
-{"level": "INFO", "logger": "pipeline.run", "event": "stage_done", "run_id": "10a16a00-12c0-492c-b963-f105bfbc1f98", "candidate_id": "16759c7a-8d42-454a-84f0-727577fba6f7", "stage": "match", "coverage": 0.0}
-{"level": "INFO", "logger": "pipeline.run", "event": "stage_done", "run_id": "10a16a00-12c0-492c-b963-f105bfbc1f98", "candidate_id": "16759c7a-8d42-454a-84f0-727577fba6f7", "stage": "verify", "claims": 1}
-{"level": "INFO", "logger": "pipeline.run", "event": "stage_done", "run_id": "10a16a00-12c0-492c-b963-f105bfbc1f98", "candidate_id": "16759c7a-8d42-454a-84f0-727577fba6f7", "stage": "score", "total": 0.0}
-{"level": "INFO", "logger": "pipeline.run", "event": "run_finished", "run_id": "10a16a00-12c0-492c-b963-f105bfbc1f98", "status": "done", "total": 0.0}
+{"level": "INFO", "logger": "pipeline.run", "event": "run_started", "run_id": "44139574-9e6b-4074-b069-a55065f93a25", "candidate_id": "2bbc6943-2e05-496b-a4c4-1604a42f3554", "sources": ["codeforces"]}
+{"level": "INFO", "logger": "pipeline.run", "event": "stage_done", "run_id": "44139574-9e6b-4074-b069-a55065f93a25", "candidate_id": "2bbc6943-2e05-496b-a4c4-1604a42f3554", "stage": "collect", "fetches": 3, "failures": []}
+{"level": "INFO", "logger": "pipeline.run", "event": "stage_done", "run_id": "44139574-9e6b-4074-b069-a55065f93a25", "candidate_id": "2bbc6943-2e05-496b-a4c4-1604a42f3554", "stage": "freeze", "snapshots": 3}
+{"level": "INFO", "logger": "pipeline.run", "event": "stage_done", "run_id": "44139574-9e6b-4074-b069-a55065f93a25", "candidate_id": "2bbc6943-2e05-496b-a4c4-1604a42f3554", "stage": "extract", "nodes": 3}
+{"level": "INFO", "logger": "pipeline.run", "event": "stage_done", "run_id": "44139574-9e6b-4074-b069-a55065f93a25", "candidate_id": "2bbc6943-2e05-496b-a4c4-1604a42f3554", "stage": "resolve", "linked": [], "kept_nodes": 0}
+{"level": "INFO", "logger": "pipeline.run", "event": "stage_done", "run_id": "44139574-9e6b-4074-b069-a55065f93a25", "candidate_id": "2bbc6943-2e05-496b-a4c4-1604a42f3554", "stage": "match", "coverage": 0.0}
+{"level": "INFO", "logger": "pipeline.run", "event": "stage_done", "run_id": "44139574-9e6b-4074-b069-a55065f93a25", "candidate_id": "2bbc6943-2e05-496b-a4c4-1604a42f3554", "stage": "verify", "claims": 1}
+{"level": "INFO", "logger": "pipeline.run", "event": "stage_done", "run_id": "44139574-9e6b-4074-b069-a55065f93a25", "candidate_id": "2bbc6943-2e05-496b-a4c4-1604a42f3554", "stage": "score", "total": 0.0}
+{"level": "INFO", "logger": "pipeline.run", "event": "run_finished", "run_id": "44139574-9e6b-4074-b069-a55065f93a25", "status": "done", "total": 0.0}
 ------------------------------ Captured log call ------------------------------
 INFO     pipeline.run:log.py:42 run_started
 INFO     pipeline.run:log.py:42 stage_done
@@ -32,21 +32,21 @@ INFO     pipeline.run:log.py:42 stage_done
 INFO     pipeline.run:log.py:42 run_finished
 __________ test_replay_reproduces_evidence_and_score_without_network __________
 ---------------------------- Captured stderr call -----------------------------
-{"level": "INFO", "logger": "pipeline.run", "event": "run_started", "run_id": "0d368077-028b-4820-9bd2-703cc6a39797", "candidate_id": "c65353d3-c81b-4c74-be69-a50a001aa81f", "sources": ["codeforces", "github", "leetcode"]}
-{"level": "INFO", "logger": "pipeline.run", "event": "stage_done", "run_id": "0d368077-028b-4820-9bd2-703cc6a39797", "candidate_id": "c65353d3-c81b-4c74-be69-a50a001aa81f", "stage": "collect", "fetches": 10, "failures": []}
-{"level": "INFO", "logger": "pipeline.run", "event": "stage_done", "run_id": "0d368077-028b-4820-9bd2-703cc6a39797", "candidate_id": "c65353d3-c81b-4c74-be69-a50a001aa81f", "stage": "freeze", "snapshots": 10}
-{"level": "INFO", "logger": "pipeline.run", "event": "stage_done", "run_id": "0d368077-028b-4820-9bd2-703cc6a39797", "candidate_id": "c65353d3-c81b-4c74-be69-a50a001aa81f", "stage": "extract", "nodes": 16}
-{"level": "INFO", "logger": "pipeline.run", "event": "stage_done", "run_id": "0d368077-028b-4820-9bd2-703cc6a39797", "candidate_id": "c65353d3-c81b-4c74-be69-a50a001aa81f", "stage": "resolve", "linked": ["codeforces:octo-dev", "github:octo-dev", "leetcode:octo-dev"], "kept_nodes": 16}
-{"level": "INFO", "logger": "pipeline.run", "event": "stage_done", "run_id": "0d368077-028b-4820-9bd2-703cc6a39797", "candidate_id": "c65353d3-c81b-4c74-be69-a50a001aa81f", "stage": "match", "coverage": 0.6666666666666666}
-{"level": "INFO", "logger": "pipeline.run", "event": "stage_done", "run_id": "0d368077-028b-4820-9bd2-703cc6a39797", "candidate_id": "c65353d3-c81b-4c74-be69-a50a001aa81f", "stage": "verify", "claims": 4}
-{"level": "INFO", "logger": "pipeline.run", "event": "stage_done", "run_id": "0d368077-028b-4820-9bd2-703cc6a39797", "candidate_id": "c65353d3-c81b-4c74-be69-a50a001aa81f", "stage": "score", "total": 61.57}
-{"level": "INFO", "logger": "pipeline.run", "event": "run_finished", "run_id": "0d368077-028b-4820-9bd2-703cc6a39797", "status": "done", "total": 61.57}
-{"level": "INFO", "logger": "pipeline.run", "event": "stage_done", "run_id": "0d368077-028b-4820-9bd2-703cc6a39797", "candidate_id": "c65353d3-c81b-4c74-be69-a50a001aa81f", "stage": "extract", "nodes": 16}
-{"level": "INFO", "logger": "pipeline.run", "event": "stage_done", "run_id": "0d368077-028b-4820-9bd2-703cc6a39797", "candidate_id": "c65353d3-c81b-4c74-be69-a50a001aa81f", "stage": "resolve", "linked": ["codeforces:octo-dev", "github:octo-dev", "leetcode:octo-dev"], "kept_nodes": 16}
-{"level": "INFO", "logger": "pipeline.run", "event": "stage_done", "run_id": "0d368077-028b-4820-9bd2-703cc6a39797", "candidate_id": "c65353d3-c81b-4c74-be69-a50a001aa81f", "stage": "match", "coverage": 0.6666666666666666}
-{"level": "INFO", "logger": "pipeline.run", "event": "stage_done", "run_id": "0d368077-028b-4820-9bd2-703cc6a39797", "candidate_id": "c65353d3-c81b-4c74-be69-a50a001aa81f", "stage": "verify", "claims": 4}
-{"level": "INFO", "logger": "pipeline.run", "event": "stage_done", "run_id": "0d368077-028b-4820-9bd2-703cc6a39797", "candidate_id": "c65353d3-c81b-4c74-be69-a50a001aa81f", "stage": "score", "total": 61.57}
-{"level": "INFO", "logger": "pipeline.run", "event": "run_replayed", "run_id": "0d368077-028b-4820-9bd2-703cc6a39797", "evidence_identical": true, "score_identical": true}
+{"level": "INFO", "logger": "pipeline.run", "event": "run_started", "run_id": "0a7febc4-f5dc-44de-a032-dbcd0bf1bfa8", "candidate_id": "ea7c8eee-0d05-4133-b9cb-1fdb51a52977", "sources": ["codeforces", "github", "leetcode"]}
+{"level": "INFO", "logger": "pipeline.run", "event": "stage_done", "run_id": "0a7febc4-f5dc-44de-a032-dbcd0bf1bfa8", "candidate_id": "ea7c8eee-0d05-4133-b9cb-1fdb51a52977", "stage": "collect", "fetches": 10, "failures": []}
+{"level": "INFO", "logger": "pipeline.run", "event": "stage_done", "run_id": "0a7febc4-f5dc-44de-a032-dbcd0bf1bfa8", "candidate_id": "ea7c8eee-0d05-4133-b9cb-1fdb51a52977", "stage": "freeze", "snapshots": 10}
+{"level": "INFO", "logger": "pipeline.run", "event": "stage_done", "run_id": "0a7febc4-f5dc-44de-a032-dbcd0bf1bfa8", "candidate_id": "ea7c8eee-0d05-4133-b9cb-1fdb51a52977", "stage": "extract", "nodes": 16}
+{"level": "INFO", "logger": "pipeline.run", "event": "stage_done", "run_id": "0a7febc4-f5dc-44de-a032-dbcd0bf1bfa8", "candidate_id": "ea7c8eee-0d05-4133-b9cb-1fdb51a52977", "stage": "resolve", "linked": ["codeforces:octo-dev", "github:octo-dev", "leetcode:octo-dev"], "kept_nodes": 16}
+{"level": "INFO", "logger": "pipeline.run", "event": "stage_done", "run_id": "0a7febc4-f5dc-44de-a032-dbcd0bf1bfa8", "candidate_id": "ea7c8eee-0d05-4133-b9cb-1fdb51a52977", "stage": "match", "coverage": 0.6666666666666666}
+{"level": "INFO", "logger": "pipeline.run", "event": "stage_done", "run_id": "0a7febc4-f5dc-44de-a032-dbcd0bf1bfa8", "candidate_id": "ea7c8eee-0d05-4133-b9cb-1fdb51a52977", "stage": "verify", "claims": 4}
+{"level": "INFO", "logger": "pipeline.run", "event": "stage_done", "run_id": "0a7febc4-f5dc-44de-a032-dbcd0bf1bfa8", "candidate_id": "ea7c8eee-0d05-4133-b9cb-1fdb51a52977", "stage": "score", "total": 61.57}
+{"level": "INFO", "logger": "pipeline.run", "event": "run_finished", "run_id": "0a7febc4-f5dc-44de-a032-dbcd0bf1bfa8", "status": "done", "total": 61.57}
+{"level": "INFO", "logger": "pipeline.run", "event": "stage_done", "run_id": "0a7febc4-f5dc-44de-a032-dbcd0bf1bfa8", "candidate_id": "ea7c8eee-0d05-4133-b9cb-1fdb51a52977", "stage": "extract", "nodes": 16}
+{"level": "INFO", "logger": "pipeline.run", "event": "stage_done", "run_id": "0a7febc4-f5dc-44de-a032-dbcd0bf1bfa8", "candidate_id": "ea7c8eee-0d05-4133-b9cb-1fdb51a52977", "stage": "resolve", "linked": ["codeforces:octo-dev", "github:octo-dev", "leetcode:octo-dev"], "kept_nodes": 16}
+{"level": "INFO", "logger": "pipeline.run", "event": "stage_done", "run_id": "0a7febc4-f5dc-44de-a032-dbcd0bf1bfa8", "candidate_id": "ea7c8eee-0d05-4133-b9cb-1fdb51a52977", "stage": "match", "coverage": 0.6666666666666666}
+{"level": "INFO", "logger": "pipeline.run", "event": "stage_done", "run_id": "0a7febc4-f5dc-44de-a032-dbcd0bf1bfa8", "candidate_id": "ea7c8eee-0d05-4133-b9cb-1fdb51a52977", "stage": "verify", "claims": 4}
+{"level": "INFO", "logger": "pipeline.run", "event": "stage_done", "run_id": "0a7febc4-f5dc-44de-a032-dbcd0bf1bfa8", "candidate_id": "ea7c8eee-0d05-4133-b9cb-1fdb51a52977", "stage": "score", "total": 61.57}
+{"level": "INFO", "logger": "pipeline.run", "event": "run_replayed", "run_id": "0a7febc4-f5dc-44de-a032-dbcd0bf1bfa8", "evidence_identical": true, "score_identical": true}
 ------------------------------ Captured log call ------------------------------
 INFO     pipeline.run:log.py:42 run_started
 INFO     pipeline.run:log.py:42 stage_done
@@ -65,22 +65,22 @@ INFO     pipeline.run:log.py:42 stage_done
 INFO     pipeline.run:log.py:42 run_replayed
 __________________ test_run_report_replay_delete_round_trip ___________________
 ---------------------------- Captured stderr call -----------------------------
-{"level": "INFO", "logger": "pipeline.run", "event": "run_started", "run_id": "ec9c409b-b590-4ef3-a2ab-e2291efe73a9", "candidate_id": "05808833-d6a1-4bed-98cd-8564626739d2", "sources": ["codeforces", "github", "leetcode"]}
-{"level": "INFO", "logger": "pipeline.run", "event": "stage_done", "run_id": "ec9c409b-b590-4ef3-a2ab-e2291efe73a9", "candidate_id": "05808833-d6a1-4bed-98cd-8564626739d2", "stage": "collect", "fetches": 10, "failures": []}
-{"level": "INFO", "logger": "pipeline.run", "event": "stage_done", "run_id": "ec9c409b-b590-4ef3-a2ab-e2291efe73a9", "candidate_id": "05808833-d6a1-4bed-98cd-8564626739d2", "stage": "freeze", "snapshots": 10}
-{"level": "INFO", "logger": "pipeline.run", "event": "stage_done", "run_id": "ec9c409b-b590-4ef3-a2ab-e2291efe73a9", "candidate_id": "05808833-d6a1-4bed-98cd-8564626739d2", "stage": "extract", "nodes": 16}
-{"level": "INFO", "logger": "pipeline.run", "event": "stage_done", "run_id": "ec9c409b-b590-4ef3-a2ab-e2291efe73a9", "candidate_id": "05808833-d6a1-4bed-98cd-8564626739d2", "stage": "resolve", "linked": ["codeforces:octo-dev", "github:octo-dev", "leetcode:octo-dev"], "kept_nodes": 16}
-{"level": "INFO", "logger": "pipeline.run", "event": "stage_done", "run_id": "ec9c409b-b590-4ef3-a2ab-e2291efe73a9", "candidate_id": "05808833-d6a1-4bed-98cd-8564626739d2", "stage": "match", "coverage": 1.0}
-{"level": "INFO", "logger": "pipeline.run", "event": "stage_done", "run_id": "ec9c409b-b590-4ef3-a2ab-e2291efe73a9", "candidate_id": "05808833-d6a1-4bed-98cd-8564626739d2", "stage": "verify", "claims": 2}
-{"level": "INFO", "logger": "pipeline.run", "event": "stage_done", "run_id": "ec9c409b-b590-4ef3-a2ab-e2291efe73a9", "candidate_id": "05808833-d6a1-4bed-98cd-8564626739d2", "stage": "score", "total": 75.94}
-{"level": "INFO", "logger": "pipeline.run", "event": "run_finished", "run_id": "ec9c409b-b590-4ef3-a2ab-e2291efe73a9", "status": "done", "total": 75.94}
-{"level": "INFO", "logger": "pipeline.run", "event": "stage_done", "run_id": "ec9c409b-b590-4ef3-a2ab-e2291efe73a9", "candidate_id": "05808833-d6a1-4bed-98cd-8564626739d2", "stage": "extract", "nodes": 16}
-{"level": "INFO", "logger": "pipeline.run", "event": "stage_done", "run_id": "ec9c409b-b590-4ef3-a2ab-e2291efe73a9", "candidate_id": "05808833-d6a1-4bed-98cd-8564626739d2", "stage": "resolve", "linked": ["codeforces:octo-dev", "github:octo-dev", "leetcode:octo-dev"], "kept_nodes": 16}
-{"level": "INFO", "logger": "pipeline.run", "event": "stage_done", "run_id": "ec9c409b-b590-4ef3-a2ab-e2291efe73a9", "candidate_id": "05808833-d6a1-4bed-98cd-8564626739d2", "stage": "match", "coverage": 1.0}
-{"level": "INFO", "logger": "pipeline.run", "event": "stage_done", "run_id": "ec9c409b-b590-4ef3-a2ab-e2291efe73a9", "candidate_id": "05808833-d6a1-4bed-98cd-8564626739d2", "stage": "verify", "claims": 2}
-{"level": "INFO", "logger": "pipeline.run", "event": "stage_done", "run_id": "ec9c409b-b590-4ef3-a2ab-e2291efe73a9", "candidate_id": "05808833-d6a1-4bed-98cd-8564626739d2", "stage": "score", "total": 75.94}
-{"level": "INFO", "logger": "pipeline.run", "event": "run_replayed", "run_id": "ec9c409b-b590-4ef3-a2ab-e2291efe73a9", "evidence_identical": true, "score_identical": true}
-{"level": "INFO", "logger": "pipeline.run", "event": "candidate_deleted", "candidate_id": "05808833-d6a1-4bed-98cd-8564626739d2"}
+{"level": "INFO", "logger": "pipeline.run", "event": "run_started", "run_id": "b5687b7c-809e-4c02-947d-8da2a59b82a9", "candidate_id": "d35cd6f5-36ca-4d14-a547-daafdeee7a04", "sources": ["codeforces", "github", "leetcode"]}
+{"level": "INFO", "logger": "pipeline.run", "event": "stage_done", "run_id": "b5687b7c-809e-4c02-947d-8da2a59b82a9", "candidate_id": "d35cd6f5-36ca-4d14-a547-daafdeee7a04", "stage": "collect", "fetches": 10, "failures": []}
+{"level": "INFO", "logger": "pipeline.run", "event": "stage_done", "run_id": "b5687b7c-809e-4c02-947d-8da2a59b82a9", "candidate_id": "d35cd6f5-36ca-4d14-a547-daafdeee7a04", "stage": "freeze", "snapshots": 10}
+{"level": "INFO", "logger": "pipeline.run", "event": "stage_done", "run_id": "b5687b7c-809e-4c02-947d-8da2a59b82a9", "candidate_id": "d35cd6f5-36ca-4d14-a547-daafdeee7a04", "stage": "extract", "nodes": 16}
+{"level": "INFO", "logger": "pipeline.run", "event": "stage_done", "run_id": "b5687b7c-809e-4c02-947d-8da2a59b82a9", "candidate_id": "d35cd6f5-36ca-4d14-a547-daafdeee7a04", "stage": "resolve", "linked": ["codeforces:octo-dev", "github:octo-dev", "leetcode:octo-dev"], "kept_nodes": 16}
+{"level": "INFO", "logger": "pipeline.run", "event": "stage_done", "run_id": "b5687b7c-809e-4c02-947d-8da2a59b82a9", "candidate_id": "d35cd6f5-36ca-4d14-a547-daafdeee7a04", "stage": "match", "coverage": 1.0}
+{"level": "INFO", "logger": "pipeline.run", "event": "stage_done", "run_id": "b5687b7c-809e-4c02-947d-8da2a59b82a9", "candidate_id": "d35cd6f5-36ca-4d14-a547-daafdeee7a04", "stage": "verify", "claims": 2}
+{"level": "INFO", "logger": "pipeline.run", "event": "stage_done", "run_id": "b5687b7c-809e-4c02-947d-8da2a59b82a9", "candidate_id": "d35cd6f5-36ca-4d14-a547-daafdeee7a04", "stage": "score", "total": 75.94}
+{"level": "INFO", "logger": "pipeline.run", "event": "run_finished", "run_id": "b5687b7c-809e-4c02-947d-8da2a59b82a9", "status": "done", "total": 75.94}
+{"level": "INFO", "logger": "pipeline.run", "event": "stage_done", "run_id": "b5687b7c-809e-4c02-947d-8da2a59b82a9", "candidate_id": "d35cd6f5-36ca-4d14-a547-daafdeee7a04", "stage": "extract", "nodes": 16}
+{"level": "INFO", "logger": "pipeline.run", "event": "stage_done", "run_id": "b5687b7c-809e-4c02-947d-8da2a59b82a9", "candidate_id": "d35cd6f5-36ca-4d14-a547-daafdeee7a04", "stage": "resolve", "linked": ["codeforces:octo-dev", "github:octo-dev", "leetcode:octo-dev"], "kept_nodes": 16}
+{"level": "INFO", "logger": "pipeline.run", "event": "stage_done", "run_id": "b5687b7c-809e-4c02-947d-8da2a59b82a9", "candidate_id": "d35cd6f5-36ca-4d14-a547-daafdeee7a04", "stage": "match", "coverage": 1.0}
+{"level": "INFO", "logger": "pipeline.run", "event": "stage_done", "run_id": "b5687b7c-809e-4c02-947d-8da2a59b82a9", "candidate_id": "d35cd6f5-36ca-4d14-a547-daafdeee7a04", "stage": "verify", "claims": 2}
+{"level": "INFO", "logger": "pipeline.run", "event": "stage_done", "run_id": "b5687b7c-809e-4c02-947d-8da2a59b82a9", "candidate_id": "d35cd6f5-36ca-4d14-a547-daafdeee7a04", "stage": "score", "total": 75.94}
+{"level": "INFO", "logger": "pipeline.run", "event": "run_replayed", "run_id": "b5687b7c-809e-4c02-947d-8da2a59b82a9", "evidence_identical": true, "score_identical": true}
+{"level": "INFO", "logger": "pipeline.run", "event": "candidate_deleted", "candidate_id": "d35cd6f5-36ca-4d14-a547-daafdeee7a04"}
 ------------------------------ Captured log call ------------------------------
 INFO     pipeline.run:log.py:42 run_started
 INFO     pipeline.run:log.py:42 stage_done
@@ -100,15 +100,15 @@ INFO     pipeline.run:log.py:42 run_replayed
 INFO     pipeline.run:log.py:42 candidate_deleted
 ________ test_one_source_failing_gives_partial_run_with_other_evidence ________
 ---------------------------- Captured stderr call -----------------------------
-{"level": "INFO", "logger": "pipeline.run", "event": "run_started", "run_id": "9caa2045-fe96-4f71-909c-3d4dd9dd9e61", "candidate_id": "d4d6ec42-b23b-4bc3-9722-8c1ec178f844", "sources": ["codeforces", "github", "leetcode"]}
-{"level": "INFO", "logger": "pipeline.run", "event": "stage_done", "run_id": "9caa2045-fe96-4f71-909c-3d4dd9dd9e61", "candidate_id": "d4d6ec42-b23b-4bc3-9722-8c1ec178f844", "stage": "collect", "fetches": 4, "failures": [["github", "HTTP_503"]]}
-{"level": "INFO", "logger": "pipeline.run", "event": "stage_done", "run_id": "9caa2045-fe96-4f71-909c-3d4dd9dd9e61", "candidate_id": "d4d6ec42-b23b-4bc3-9722-8c1ec178f844", "stage": "freeze", "snapshots": 4}
-{"level": "INFO", "logger": "pipeline.run", "event": "stage_done", "run_id": "9caa2045-fe96-4f71-909c-3d4dd9dd9e61", "candidate_id": "d4d6ec42-b23b-4bc3-9722-8c1ec178f844", "stage": "extract", "nodes": 6}
-{"level": "INFO", "logger": "pipeline.run", "event": "stage_done", "run_id": "9caa2045-fe96-4f71-909c-3d4dd9dd9e61", "candidate_id": "d4d6ec42-b23b-4bc3-9722-8c1ec178f844", "stage": "resolve", "linked": ["codeforces:octo-dev", "leetcode:octo-dev"], "kept_nodes": 6}
-{"level": "INFO", "logger": "pipeline.run", "event": "stage_done", "run_id": "9caa2045-fe96-4f71-909c-3d4dd9dd9e61", "candidate_id": "d4d6ec42-b23b-4bc3-9722-8c1ec178f844", "stage": "match", "coverage": 0.3333333333333333}
-{"level": "INFO", "logger": "pipeline.run", "event": "stage_done", "run_id": "9caa2045-fe96-4f71-909c-3d4dd9dd9e61", "candidate_id": "d4d6ec42-b23b-4bc3-9722-8c1ec178f844", "stage": "verify", "claims": 4}
-{"level": "INFO", "logger": "pipeline.run", "event": "stage_done", "run_id": "9caa2045-fe96-4f71-909c-3d4dd9dd9e61", "candidate_id": "d4d6ec42-b23b-4bc3-9722-8c1ec178f844", "stage": "score", "total": 33.67}
-{"level": "INFO", "logger": "pipeline.run", "event": "run_finished", "run_id": "9caa2045-fe96-4f71-909c-3d4dd9dd9e61", "status": "partial", "total": 33.67}
+{"level": "INFO", "logger": "pipeline.run", "event": "run_started", "run_id": "23392361-be40-495e-911b-f5a5fb859e20", "candidate_id": "ae9e4ae5-acad-4192-a2f6-3ffd4579f669", "sources": ["codeforces", "github", "leetcode"]}
+{"level": "INFO", "logger": "pipeline.run", "event": "stage_done", "run_id": "23392361-be40-495e-911b-f5a5fb859e20", "candidate_id": "ae9e4ae5-acad-4192-a2f6-3ffd4579f669", "stage": "collect", "fetches": 4, "failures": [["github", "HTTP_503"]]}
+{"level": "INFO", "logger": "pipeline.run", "event": "stage_done", "run_id": "23392361-be40-495e-911b-f5a5fb859e20", "candidate_id": "ae9e4ae5-acad-4192-a2f6-3ffd4579f669", "stage": "freeze", "snapshots": 4}
+{"level": "INFO", "logger": "pipeline.run", "event": "stage_done", "run_id": "23392361-be40-495e-911b-f5a5fb859e20", "candidate_id": "ae9e4ae5-acad-4192-a2f6-3ffd4579f669", "stage": "extract", "nodes": 6}
+{"level": "INFO", "logger": "pipeline.run", "event": "stage_done", "run_id": "23392361-be40-495e-911b-f5a5fb859e20", "candidate_id": "ae9e4ae5-acad-4192-a2f6-3ffd4579f669", "stage": "resolve", "linked": ["codeforces:octo-dev", "leetcode:octo-dev"], "kept_nodes": 6}
+{"level": "INFO", "logger": "pipeline.run", "event": "stage_done", "run_id": "23392361-be40-495e-911b-f5a5fb859e20", "candidate_id": "ae9e4ae5-acad-4192-a2f6-3ffd4579f669", "stage": "match", "coverage": 0.3333333333333333}
+{"level": "INFO", "logger": "pipeline.run", "event": "stage_done", "run_id": "23392361-be40-495e-911b-f5a5fb859e20", "candidate_id": "ae9e4ae5-acad-4192-a2f6-3ffd4579f669", "stage": "verify", "claims": 4}
+{"level": "INFO", "logger": "pipeline.run", "event": "stage_done", "run_id": "23392361-be40-495e-911b-f5a5fb859e20", "candidate_id": "ae9e4ae5-acad-4192-a2f6-3ffd4579f669", "stage": "score", "total": 33.67}
+{"level": "INFO", "logger": "pipeline.run", "event": "run_finished", "run_id": "23392361-be40-495e-911b-f5a5fb859e20", "status": "partial", "total": 33.67}
 ------------------------------ Captured log call ------------------------------
 INFO     pipeline.run:log.py:42 run_started
 INFO     pipeline.run:log.py:42 stage_done
@@ -121,15 +121,15 @@ INFO     pipeline.run:log.py:42 stage_done
 INFO     pipeline.run:log.py:42 run_finished
 ______________ test_full_run_produces_bounded_explainable_report ______________
 ---------------------------- Captured stderr call -----------------------------
-{"level": "INFO", "logger": "pipeline.run", "event": "run_started", "run_id": "875b8082-d6eb-48dd-ba35-88f39f6319e5", "candidate_id": "bc744f58-bddf-41f7-acb8-fb2938cad1b3", "sources": ["codeforces", "github", "leetcode"]}
-{"level": "INFO", "logger": "pipeline.run", "event": "stage_done", "run_id": "875b8082-d6eb-48dd-ba35-88f39f6319e5", "candidate_id": "bc744f58-bddf-41f7-acb8-fb2938cad1b3", "stage": "collect", "fetches": 10, "failures": []}
-{"level": "INFO", "logger": "pipeline.run", "event": "stage_done", "run_id": "875b8082-d6eb-48dd-ba35-88f39f6319e5", "candidate_id": "bc744f58-bddf-41f7-acb8-fb2938cad1b3", "stage": "freeze", "snapshots": 10}
-{"level": "INFO", "logger": "pipeline.run", "event": "stage_done", "run_id": "875b8082-d6eb-48dd-ba35-88f39f6319e5", "candidate_id": "bc744f58-bddf-41f7-acb8-fb2938cad1b3", "stage": "extract", "nodes": 16}
-{"level": "INFO", "logger": "pipeline.run", "event": "stage_done", "run_id": "875b8082-d6eb-48dd-ba35-88f39f6319e5", "candidate_id": "bc744f58-bddf-41f7-acb8-fb2938cad1b3", "stage": "resolve", "linked": ["codeforces:octo-dev", "github:octo-dev", "leetcode:octo-dev"], "kept_nodes": 16}
-{"level": "INFO", "logger": "pipeline.run", "event": "stage_done", "run_id": "875b8082-d6eb-48dd-ba35-88f39f6319e5", "candidate_id": "bc744f58-bddf-41f7-acb8-fb2938cad1b3", "stage": "match", "coverage": 0.6666666666666666}
-{"level": "INFO", "logger": "pipeline.run", "event": "stage_done", "run_id": "875b8082-d6eb-48dd-ba35-88f39f6319e5", "candidate_id": "bc744f58-bddf-41f7-acb8-fb2938cad1b3", "stage": "verify", "claims": 4}
-{"level": "INFO", "logger": "pipeline.run", "event": "stage_done", "run_id": "875b8082-d6eb-48dd-ba35-88f39f6319e5", "candidate_id": "bc744f58-bddf-41f7-acb8-fb2938cad1b3", "stage": "score", "total": 61.57}
-{"level": "INFO", "logger": "pipeline.run", "event": "run_finished", "run_id": "875b8082-d6eb-48dd-ba35-88f39f6319e5", "status": "done", "total": 61.57}
+{"level": "INFO", "logger": "pipeline.run", "event": "run_started", "run_id": "99ebb369-d693-4f3b-aee2-8db29ad3d38c", "candidate_id": "183e7e94-d915-45f5-8ccf-9ba0977f342b", "sources": ["codeforces", "github", "leetcode"]}
+{"level": "INFO", "logger": "pipeline.run", "event": "stage_done", "run_id": "99ebb369-d693-4f3b-aee2-8db29ad3d38c", "candidate_id": "183e7e94-d915-45f5-8ccf-9ba0977f342b", "stage": "collect", "fetches": 10, "failures": []}
+{"level": "INFO", "logger": "pipeline.run", "event": "stage_done", "run_id": "99ebb369-d693-4f3b-aee2-8db29ad3d38c", "candidate_id": "183e7e94-d915-45f5-8ccf-9ba0977f342b", "stage": "freeze", "snapshots": 10}
+{"level": "INFO", "logger": "pipeline.run", "event": "stage_done", "run_id": "99ebb369-d693-4f3b-aee2-8db29ad3d38c", "candidate_id": "183e7e94-d915-45f5-8ccf-9ba0977f342b", "stage": "extract", "nodes": 16}
+{"level": "INFO", "logger": "pipeline.run", "event": "stage_done", "run_id": "99ebb369-d693-4f3b-aee2-8db29ad3d38c", "candidate_id": "183e7e94-d915-45f5-8ccf-9ba0977f342b", "stage": "resolve", "linked": ["codeforces:octo-dev", "github:octo-dev", "leetcode:octo-dev"], "kept_nodes": 16}
+{"level": "INFO", "logger": "pipeline.run", "event": "stage_done", "run_id": "99ebb369-d693-4f3b-aee2-8db29ad3d38c", "candidate_id": "183e7e94-d915-45f5-8ccf-9ba0977f342b", "stage": "match", "coverage": 0.6666666666666666}
+{"level": "INFO", "logger": "pipeline.run", "event": "stage_done", "run_id": "99ebb369-d693-4f3b-aee2-8db29ad3d38c", "candidate_id": "183e7e94-d915-45f5-8ccf-9ba0977f342b", "stage": "verify", "claims": 4}
+{"level": "INFO", "logger": "pipeline.run", "event": "stage_done", "run_id": "99ebb369-d693-4f3b-aee2-8db29ad3d38c", "candidate_id": "183e7e94-d915-45f5-8ccf-9ba0977f342b", "stage": "score", "total": 61.57}
+{"level": "INFO", "logger": "pipeline.run", "event": "run_finished", "run_id": "99ebb369-d693-4f3b-aee2-8db29ad3d38c", "status": "done", "total": 61.57}
 ------------------------------ Captured log call ------------------------------
 INFO     pipeline.run:log.py:42 run_started
 INFO     pipeline.run:log.py:42 stage_done
@@ -193,5 +193,5 @@ PASSED tests/system/test_api.py::test_invalid_input_is_rejected_at_the_boundary
 PASSED tests/system/test_pipeline_system.py::test_one_source_failing_gives_partial_run_with_other_evidence
 PASSED tests/system/test_pipeline_system.py::test_full_run_produces_bounded_explainable_report
 PASSED tests/unit/collection/test_collection_runner.py::test_one_source_failing_forever_yields_a_partial_result
-52 passed, 1 warning in 6.00s
+52 passed, 1 warning in 5.91s
 exit=0

@@ -1,4 +1,4 @@
-# Recorded 2026-12-07 20:34 Pakistan Standard Time on Windows 11, Python 3.11.7, commit 7c0d3f5
+# Recorded 2026-12-07 20:56 Pakistan Standard Time on Windows 11, Python 3.11.7, commit ee6582a
 # Every test except tests/integration (PostgreSQL/MinIO run in CI: see ci-run.txt)
 $ python -m pytest --ignore=tests/integration --cov=pipeline/core --cov-branch --cov-report=term-missing -q
 ........................................................................ [  8%]
@@ -9,10 +9,10 @@ $ python -m pytest --ignore=tests/integration --cov=pipeline/core --cov-branch -
 ........................................................................ [ 53%]
 ........................................................................ [ 62%]
 ........................................................................ [ 71%]
-........................................................................ [ 80%]
+........................................................................ [ 79%]
 ........................................................................ [ 88%]
 ........................................................................ [ 97%]
-..................                                                       [100%]
+...................                                                      [100%]
 ============================== warnings summary ===============================
 <venv>\Lib\site-packages\fastapi\telemetry\_api.py:10
   <venv>\Lib\site-packages\fastapi\telemetry\_api.py:10: DeprecationWarning: The opentelemetry._logs module is deprecated since version 1.46.0 and will be removed in a future release. Use opentelemetry.logs instead.
@@ -31,7 +31,7 @@ pipeline\core\collection\collector.py          67      0     16      0   100%
 pipeline\core\collection\factory.py            30      0      4      0   100%
 pipeline\core\collection\github.py             44      2     10      0    96%   70-71
 pipeline\core\collection\leetcode.py           19      0      4      0   100%
-pipeline\core\collection\rate_limiter.py       49      3     10      0    95%   48-50
+pipeline\core\collection\rate_limiter.py       49      0     10      0   100%
 pipeline\core\collection\runner.py             31      0      8      0   100%
 pipeline\core\errors.py                        22      0      2      0   100%
 pipeline\core\identity\__init__.py              0      0      0      0   100%
@@ -61,6 +61,6 @@ pipeline\core\snapshot\extractor.py            45      1     12      0    98%   
 pipeline\core\snapshot\parsers.py             123      3     42      4    96%   93->92, 96, 136, 149
 pipeline\core\snapshot\store.py                33      0      6      0   100%
 ---------------------------------------------------------------------------------------
-TOTAL                                        1709     19    396     11    99%
-810 passed, 1 warning in 44.52s
+TOTAL                                        1709     16    396     11    99%
+811 passed, 1 warning in 43.90s
 exit=0

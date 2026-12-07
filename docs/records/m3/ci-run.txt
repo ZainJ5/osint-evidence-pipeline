@@ -1,19 +1,20 @@
-# CI run https://github.com/ZainJ5/osint-evidence-pipeline/actions/runs/47856129789 (conclusion: success)
-# Commit 5191865 on chore/m3-final-integration: the last commit that changed code or tests; later commits change documents only.
-# Extracted from `gh run view 47856129789 --log`: the quality-gate steps, with timestamps, colour codes and env blocks removed.
+# CI run https://github.com/ZainJ5/osint-evidence-pipeline/actions/runs/47859890595 (conclusion: success)
+# Commit ee6582a on chore/m3-final-integration (merge of main at 6efeab1; the last commit that changed code or tests is 7de3b0e).
+# Later commits change documents only.
+# Extracted from `gh run view 47859890595 --log`: the quality-gate steps, with timestamps, colour codes and env blocks removed.
 
 [Secret scan] Run gitleaks/gitleaks-action@v2
-[Secret scan] (node:2601) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+[Secret scan] (node:2798) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
 [Secret scan] (Use `node --trace-deprecation ...` to show where the warning was created)
-[Secret scan] (node:2601) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+[Secret scan] (node:2798) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
 [Secret scan] [ZainJ5] is an individual user. No license key is required.
 [Secret scan] gitleaks version: 8.24.3
 [Secret scan] Version to install: 8.24.3 (target directory: /tmp/gitleaks-8.24.3)
-[Secret scan] Received 5713632 of 5713632 (100.0%), 7.1 MBs/sec
-[Secret scan] [command]/usr/bin/tar -xf /home/runner/work/_temp/f3b4bf33-0c41-4320-8ab5-ce43731b1b30/cache.tzst -P -C /home/runner/work/osint-evidence-pipeline/osint-evidence-pipeline --use-compress-program unzstd
+[Secret scan] Received 5713632 of 5713632 (100.0%), 15.9 MBs/sec
+[Secret scan] [command]/usr/bin/tar -xf /home/runner/work/_temp/ad576704-f71f-4c28-8633-89ed8dc5aa5c/cache.tzst -P -C /home/runner/work/osint-evidence-pipeline/osint-evidence-pipeline --use-compress-program unzstd
 [Secret scan] event type: push
-[Secret scan] gitleaks cmd: gitleaks detect --redact -v --exit-code=2 --report-format=sarif --report-path=results.sarif --log-level=debug --log-opts=--no-merges --first-parent b33728dd184fffff74ce63008b1953a31400df37^..51918654ed9ccefdafb4f0a2e104df20ca10eca8
-[Secret scan] [command]/tmp/gitleaks-8.24.3/gitleaks detect --redact -v --exit-code=2 --report-format=sarif --report-path=results.sarif --log-level=debug --log-opts=--no-merges --first-parent b33728dd184fffff74ce63008b1953a31400df37^..51918654ed9ccefdafb4f0a2e104df20ca10eca8
+[Secret scan] gitleaks cmd: gitleaks detect --redact -v --exit-code=2 --report-format=sarif --report-path=results.sarif --log-level=debug --log-opts=--no-merges --first-parent 78a68b3cd0b90e8b6b65e0018a7b044b4416a3f0^..ee6582aa8edee8045ddaedcc9eab490eb591e263
+[Secret scan] [command]/tmp/gitleaks-8.24.3/gitleaks detect --redact -v --exit-code=2 --report-format=sarif --report-path=results.sarif --log-level=debug --log-opts=--no-merges --first-parent 78a68b3cd0b90e8b6b65e0018a7b044b4416a3f0^..ee6582aa8edee8045ddaedcc9eab490eb591e263
 [Secret scan] 
 [Secret scan]     ○
 [Secret scan]     │╲
@@ -21,14 +22,14 @@
 [Secret scan]     ○ ░
 [Secret scan]     ░    gitleaks
 [Secret scan] 
-[Secret scan] 3:36PM INF 17 commits scanned.
-[Secret scan] 3:36PM INF scanned ~91943 bytes (91.94 KB) in 135ms
-[Secret scan] 3:36PM INF no leaks found
+[Secret scan] 3:55PM INF 20 commits scanned.
+[Secret scan] 3:55PM INF scanned ~217158 bytes (217.16 KB) in 190ms
+[Secret scan] 3:55PM INF no leaks found
 [Secret scan] Root directory input is valid!
 [Secret scan] Beginning upload of artifact content to blob storage
 [Secret scan] Uploaded bytes 6824
 [Secret scan] Finished uploading artifact content to blob storage!
-[Secret scan] SHA256 digest of uploaded artifact zip is fe0e54e3374ece9d3e211648ad4ea1abea5cd51f6ee6c0a7a26d2ae7b0cb9c34
+[Secret scan] SHA256 digest of uploaded artifact zip is 02d22aa94e2a01711b08fa370cbf4bd0b0d7e8677c24193741c76e83b265db66
 [Secret scan] Finalizing artifact upload
 [Secret scan] ✅ No leaks detected
 [Ruff lint] Run ruff check .
@@ -66,7 +67,7 @@
 [Tests with coverage] testpaths: tests
 [Tests with coverage] plugins: anyio-4.16.0, asyncio-1.5.0, cov-7.1.0, platformdirs-4.14.9
 [Tests with coverage] asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
-[Tests with coverage] collected 838 items
+[Tests with coverage] collected 839 items
 [Tests with coverage] 
 [Tests with coverage] tests/blackbox/test_bb_api.py .............                              [  1%]
 [Tests with coverage] tests/blackbox/test_bb_candidate.py ............                         [  2%]
@@ -107,7 +108,7 @@
 [Tests with coverage] ..........                                                               [ 48%]
 [Tests with coverage] tests/unit/collection/test_collector_factory.py ............             [ 49%]
 [Tests with coverage] tests/unit/collection/test_collector_retry.py ...............            [ 51%]
-[Tests with coverage] tests/unit/collection/test_rate_limiter.py ..............                [ 52%]
+[Tests with coverage] tests/unit/collection/test_rate_limiter.py ...............               [ 53%]
 [Tests with coverage] tests/unit/collection/test_source_collectors.py .......................  [ 55%]
 [Tests with coverage] tests/unit/core/test_intake.py ........                                  [ 56%]
 [Tests with coverage] tests/unit/core/test_log.py ....                                         [ 57%]
@@ -125,7 +126,7 @@
 [Tests with coverage] .........                                                                [ 73%]
 [Tests with coverage] tests/unit/matching/test_vector_index.py ............                    [ 75%]
 [Tests with coverage] tests/unit/scoring/test_claim_extraction_realistic.py ..........         [ 76%]
-[Tests with coverage] tests/unit/scoring/test_claims.py .....................                  [ 78%]
+[Tests with coverage] tests/unit/scoring/test_claims.py .....................                  [ 79%]
 [Tests with coverage] tests/unit/scoring/test_inspection_m2_scoring.py ......                  [ 79%]
 [Tests with coverage] tests/unit/scoring/test_rating_rule.py .........                         [ 80%]
 [Tests with coverage] tests/unit/scoring/test_scoring.py .............                         [ 82%]
@@ -160,7 +161,7 @@
 [Tests with coverage] pipeline/core/collection/factory.py            30      0   100%
 [Tests with coverage] pipeline/core/collection/github.py             44      2    95%
 [Tests with coverage] pipeline/core/collection/leetcode.py           19      0   100%
-[Tests with coverage] pipeline/core/collection/rate_limiter.py       49      3    94%
+[Tests with coverage] pipeline/core/collection/rate_limiter.py       49      0   100%
 [Tests with coverage] pipeline/core/collection/runner.py             31      0   100%
 [Tests with coverage] pipeline/core/errors.py                        22      0   100%
 [Tests with coverage] pipeline/core/identity/__init__.py              0      0   100%
@@ -190,7 +191,7 @@
 [Tests with coverage] pipeline/core/snapshot/parsers.py             123      3    98%
 [Tests with coverage] pipeline/core/snapshot/store.py                33      0   100%
 [Tests with coverage] ---------------------------------------------------------------
-[Tests with coverage] TOTAL                                        1709     19    99%
+[Tests with coverage] TOTAL                                        1709     16    99%
 [Tests with coverage] Coverage XML written to file coverage.xml
-[Tests with coverage] Required test coverage of 60% reached. Total coverage: 98.89%
-[Tests with coverage] ======================= 838 passed, 1 warning in 32.77s ========================
+[Tests with coverage] Required test coverage of 60% reached. Total coverage: 99.06%
+[Tests with coverage] ======================= 839 passed, 1 warning in 38.60s ========================

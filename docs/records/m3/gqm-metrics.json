@@ -1,46 +1,50 @@
 {
-  "collected_at": "2026-12-06T21:39:23+05:00",
+  "collected_at": "2026-12-07T20:51:52+05:00",
   "defects": {
-    "total": 19,
+    "total": 24,
     "by_origin": {
+      "test": 5,
       "ci": 1,
       "review": 2,
       "blackbox": 4,
       "inspection": 12
     },
     "by_severity": {
-      "high": 3,
-      "low": 10,
-      "medium": 6
+      "low": 11,
+      "medium": 7,
+      "high": 6
     },
     "open": [
       48,
-      57
+      89,
+      90,
+      91,
+      92
     ],
-    "closed": 17,
-    "mean_days_to_close": 0.0
+    "closed": 19,
+    "mean_days_to_close": 0.79
   },
   "pull_requests": {
-    "total": 58,
-    "merged": 47,
-    "merged_with_non_author_approval": 9,
-    "merged_by_non_author": 9,
-    "merged_as_merge_commit": 47,
+    "total": 63,
+    "merged": 54,
+    "merged_with_non_author_approval": 16,
+    "merged_by_non_author": 11,
+    "merged_as_merge_commit": 54,
     "per_author": {
-      "ZainJ5": 49,
-      "RabbinBatool210": 4,
-      "ilsamaryamkhan": 5
+      "ilsamaryamkhan": 6,
+      "ZainJ5": 53,
+      "RabbinBatool210": 4
     }
   },
   "ci": {
-    "completed_runs": 200,
-    "success_rate": 0.535,
+    "completed_runs": 258,
+    "success_rate": 0.605,
     "by_conclusion": {
-      "success": 107,
-      "failure": 93
+      "success": 156,
+      "failure": 102
     },
-    "main_push_runs": 55,
-    "main_push_success_rate": 0.164
+    "main_push_runs": 62,
+    "main_push_success_rate": 0.258
   },
   "m3_branches_test_first": {
     "#81 feature/m3-s1-repository-map": {
@@ -53,6 +57,14 @@
     },
     "#83 feature/m3-rate-limiter-event-loops": {
       "first_commit": "Add failing test for rate limiter reuse across event loops",
+      "tests_only": true
+    },
+    "#84 feature/m3-nfr03-performance": {
+      "first_commit": "Add failing NFR-03 tests for collection time and vector search",
+      "tests_only": true
+    },
+    "#88 feature/m3-s2-inject-collaborators": {
+      "first_commit": "Add failing test for S2: matcher and verifier can be injected",
       "tests_only": true
     }
   }

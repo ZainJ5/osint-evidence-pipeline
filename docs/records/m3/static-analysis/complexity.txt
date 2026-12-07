@@ -1,15 +1,15 @@
-# Recorded 2026-12-07 20:34 Pakistan Standard Time on Windows 11, Python 3.11.7, commit 7c0d3f5
+# Recorded 2026-12-07 20:56 Pakistan Standard Time on Windows 11, Python 3.11.7, commit ee6582a
 # Highest ten values (the C901 gate in pyproject.toml is max-complexity = 10):
- 7  pipeline\core\inputs.py:28:9
- 6  pipeline\core\matching\matcher.py:31:9
- 6  pipeline\core\collection\collector.py:40:15
- 5  pipeline\core\scoring\claims.py:53:5
- 5  pipeline\core\pipeline.py:195:15
- 5  pipeline\core\intake.py:38:5
- 5  pipeline\core\identity\profiles.py:44:5
- 5  pipeline\core\collection\collector.py:68:9
- 5  pipeline\adapters\rule_claims.py:79:5
- 5  pipeline\adapters\rule_claims.py:164:9
+ 7  __post_init__  pipeline\core\inputs.py:28:9
+ 6  match  pipeline\core\matching\matcher.py:31:9
+ 6  _fetch  pipeline\core\collection\collector.py:40:15
+ 5  resume  pipeline\core\pipeline.py:195:15
+ 5  read_resume  pipeline\adapters\resume_reader.py:61:5
+ 5  complete  pipeline\adapters\rule_claims.py:164:9
+ 5  classified_lines  pipeline\adapters\rule_claims.py:79:5
+ 5  build_account_ref  pipeline\core\identity\profiles.py:44:5
+ 5  _valid  pipeline\core\scoring\claims.py:53:5
+ 5  _serve  pipeline\adapters\fakes.py:28:15
 
 $ ruff check pipeline --select C901 --config "lint.mccabe.max-complexity=0" --output-format concise
 pipeline\adapters\claude_llm.py:32:5: C901 `_nullable` is too complex (1 > 0)

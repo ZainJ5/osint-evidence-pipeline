@@ -1,8 +1,8 @@
 # Software Quality Assurance Plan (IEEE 730) — OSINT Evidence Pipeline
 
-**Status:** Milestone 2 draft. Sections 1–6, 8, 9, 10 and 15 are drafted, as committed in the SE431 M1 report
-(§4, Table 5), because the M2 inspection, static analysis and V&V work depend on them. Sections 7, 11–14, 16 and 17
-are still at outline level and are completed for Milestone 4 (final SQAP lead: Ilsa Maryam).
+**Status:** Final, version 1.0 (Milestone 3). Every section is complete and describes what the project actually
+does; the evidence for each practice is named in the section. Results of applying this plan are in the SE431 M3
+report (`docs/milestone3/SE431_M3_report.md`).
 
 ## Change history
 
@@ -10,6 +10,7 @@ are still at outline level and are completed for Milestone 4 (final SQAP lead: I
 |---|---|---|---|
 | 0.1 | M1 | Rabbin Batool | Scope and one-line outline per IEEE 730 section (SE431 M1 report §4) |
 | 0.2 | M2 | Owner Rabbin Batool; drafted with AI assistance (AI usage log) | Sections 1–6, 8, 9, 10, 15 drafted; team review through the PR that adds this file |
+| 1.0 | M3 | Zain Jamshaid (planned final lead: Ilsa Maryam); drafted with AI assistance (AI usage log) | Final: §7 and §11–14, 16 completed; three milestones instead of four; M3 roles, documents, metrics with actual values, tools and the full-history secret scan; reviewed by Rabbin Batool and Ilsa Maryam in the final M3 pull request |
 
 Changes to this document go through a pull request reviewed by the SQA lead of the current milestone (§17).
 
@@ -17,8 +18,8 @@ Changes to this document go through a pull request reviewed by the SQA lead of t
 
 ## 1. Purpose
 
-This plan defines how the team assures the quality of the OSINT Evidence Pipeline across all four milestones of the
-SE423/SE431 joint project. It covers these software items:
+This plan defines how the team assures the quality of the OSINT Evidence Pipeline across the three milestones of the
+SE423/SE431 joint project (the M1 plan named a fourth; the course has three, so its M4 items moved to M3). It covers these software items:
 
 | Item | Location |
 |---|---|
@@ -39,15 +40,17 @@ Out of scope: third-party services (GitHub, Codeforces, LeetCode, Anthropic APIs
 
 | Ref | Document |
 |---|---|
-| [R1] | SE423 M1 proposal and SE423 M2 report (`docs/milestone2/SE423_M2_report.md`) |
-| [R2] | SE431 M1 report and SE431 M2 report (`docs/milestone2/SE431_M2_report.md`) |
+| [R1] | SE423 M1 proposal, SE423 M2 and M3 reports (`docs/milestone2/SE423_M2_report.md`, `docs/milestone3/SE423_M3_report.md`) |
+| [R2] | SE431 M1 report, SE431 M2 and M3 reports (`docs/milestone2/SE431_M2_report.md`, `docs/milestone3/SE431_M3_report.md`) |
 | [R3] | IEEE Std 730-2014, Software Quality Assurance Processes |
 | [R4] | IEEE Std 1012-2016, System, Software and Hardware Verification and Validation |
 | [R5] | ISO/IEC 25010:2011, Product quality model |
 | [R6] | ISO/IEC 29110 Basic profile |
 | [R7] | Fagan, M. E., "Design and code inspections to reduce errors in program development", IBM Systems Journal, 1976 |
-| [R8] | Tool documentation: Ruff 0.17.5, Pylint 4.1.4, pytest 8.4.2, pytest-cov 7.1.0 |
-| [R9] | Project requirements (`docs/requirements.md`) and RTM v2 (SE431 M2 report) |
+| [R8] | Tool documentation: Ruff 0.17.5, Pylint 4.1.4, pytest 8.4.2, pytest-cov 7.1.0, jsonschema 4.26.0, gitleaks 8.24.3 |
+| [R9] | Project requirements (`docs/requirements.md`) and RTM v3 (SE431 M3 report §3) |
+| [R10] | V&V plan (`docs/milestone2/vv-plan.md`), test designs and the M3 test execution report (`docs/milestone3/test-execution-report.md`) |
+| [R11] | Basili, V. R., Caldiera, G., Rombach, H. D., "The Goal Question Metric Approach", 1994 |
 
 ## 3. Management
 
@@ -60,8 +63,10 @@ activity once.
 |---|---|---|---|---|---|---|---|
 | M1 | — | — | — | — | — | — | Rabbin Batool |
 | M2 | Zain Jamshaid | Rabbin Batool | Ilsa Maryam | Rabbin Batool | Ilsa Maryam | — | Ilsa Maryam |
-| M3 | — | — | — | Rabbin Batool | Ilsa Maryam | Zain Jamshaid | — |
-| M4 | — | — | — | — | — | Rabbin Batool (audit) | — |
+| M3 | — | — | — | Rabbin Batool | Ilsa Maryam | Zain Jamshaid | Zain Jamshaid |
+
+M3 also has the final SQAP (planned: Ilsa Maryam), GQM (Zain Jamshaid) and the final risk register and audit (Team
+Lead). Who actually did each M3 item is recorded in the SE431 M3 report §1.
 
 ### 3.2 Tasks per milestone
 
@@ -69,8 +74,7 @@ activity once.
 |---|---|
 | M1 | Quality requirements (ISO/IEC 25010), RTM v1, SQAP outline, cost of quality, risk register v1 |
 | M2 | This draft; Fagan inspection with an external inspector; static analysis; IEEE 1012 V&V plan; black-box and white-box test design; SCM quality gates; RTM v2; risk register update |
-| M3 | Test execution report; SCM audit (scm.md §7); CAPA closure for M2 defects |
-| M4 | Final SQAP; GQM measurement report; final risk register and audit |
+| M3 | Final SQAP; test execution and coverage report; GQM measurement programme; SCM audit (scm.md §7); final risk register, RTM v3, audit and CAPA closure |
 
 ### 3.3 Responsibilities
 
@@ -83,15 +87,18 @@ activity once.
 
 | Document | Location | Owner | Review point |
 |---|---|---|---|
-| SE423 proposal / milestone reports | `docs/milestone2/SE423_M2_report.md` | Team Lead of the milestone | PR review before each submission |
-| SE431 milestone reports | `docs/milestone2/SE431_M2_report.md` | SQA leads of the milestone | PR review before each submission |
-| SQAP (this document) | `docs/sqap.md` | Rabbin Batool (M2 draft), Ilsa Maryam (M4 final) | M2, M4 |
+| SE423 proposal / milestone reports | `docs/milestone{2,3}/SE423_M{2,3}_report.md` | Team Lead of the milestone | PR review before each submission |
+| SE431 milestone reports | `docs/milestone{2,3}/SE431_M{2,3}_report.md` | SQA leads of the milestone | PR review before each submission |
+| SQAP (this document) | `docs/sqap.md` | Rabbin Batool (M2 draft), Zain Jamshaid (M3 final) | M2, M3 |
 | Requirements and RTM | `docs/requirements.md`, SE431 report RTM | Zain Jamshaid | every milestone |
 | V&V plan | `docs/milestone2/vv-plan.md` | Ilsa Maryam | M2, updated M3 |
 | Inspection report | `docs/milestone2/inspection-report.md` | Zain Jamshaid | M2 follow-up |
 | Static analysis report | `docs/milestone2/static-analysis-report.md` | Rabbin Batool | M2 |
-| Test design documents | `docs/milestone2/{blackbox,whitebox}-test-design.md` | Rabbin Batool, Ilsa Maryam | M2, M3 |
-| SCM plan and audit | `docs/milestone2/scm.md` | Zain Jamshaid | M3 audit |
+| Test design documents | `docs/milestone2/{blackbox,whitebox}-test-design.md`, `docs/milestone3/whitebox-test-design-m3.md` | Rabbin Batool, Ilsa Maryam | M2, M3 |
+| Test execution and coverage report | `docs/milestone3/test-execution-report.md` | test leads of M3 | M3 |
+| GQM report | `docs/milestone3/gqm-report.md` | Zain Jamshaid | M3 |
+| SCM plan and audit | `docs/milestone2/scm.md`, `docs/milestone3/scm-audit.md` | Zain Jamshaid | M3 audit |
+| Raw records | `docs/records/m2/`, `docs/records/m3/` | whoever produces the evidence | every milestone (§13) |
 | API contract | `docs/api-contract.md` | Rabbin Batool | any API change |
 | AI usage log | `docs/ai-usage-log.md` | every member for their own use | every milestone |
 | README | `README.md` | Integrator of the milestone | every milestone |
@@ -113,16 +120,16 @@ activity once.
 
 ### 5.2 Metrics
 
-| Metric | Target | Source |
-|---|---|---|
-| Line coverage of `pipeline/core` | at least 60 % (gate); actual is reported per milestone | `pytest --cov` in CI |
-| Pylint score | at least 9.9 | CI |
-| Max cyclomatic complexity | at most 10 | Ruff C901 |
-| Defect density | defects per KLOC per module | issues labelled `defect` |
-| Inspection rate | defects found per person-hour; NCLOC inspected per hour | inspection report §11 |
-| CI pass rate | share of green runs on `main` | GitHub Actions |
+| Metric | Target | Source | Actual at M3 |
+|---|---|---|---|
+| Line coverage of `pipeline/core` | at least 60 % (gate); actual is reported per milestone | `pytest --cov` in CI | 99 % (line and branch) |
+| Pylint score | at least 9.9 | CI | 10.00 |
+| Max cyclomatic complexity | at most 10 | Ruff C901 | 7 |
+| Defects | count by origin and severity; open Critical/High | issues labelled `defect` | 24 logged; 0 open Critical/High on the final build |
+| Inspection rate | defects found per person-hour; NCLOC inspected per hour | inspection report §11 | M2 only |
+| CI pass rate | share of green runs on `main` | GitHub Actions | 100 % of `main` pushes since the CI fix of 2026-11-22 |
 
-These feed the GQM programme at M4.
+These metrics feed the GQM programme (`docs/milestone3/gqm-report.md`).
 
 ## 6. Software reviews
 
@@ -144,14 +151,40 @@ team. Entry and exit criteria, the checklist, the defect log and the metrics are
 
 ### 6.3 Walkthroughs
 
-A walkthrough of the black-box and white-box test designs at M3 before test execution, led by the respective
-design lead.
+Planned: a walkthrough of the black-box and white-box test designs at M3 before test execution. It was not held
+as a meeting; the M3 white-box design and the test execution report are reviewed in the final M3 pull request by the
+code owners of the tested modules.
 
-## 7. Test (outline — completed at M4)
+## 7. Test
 
-Test levels: unit (test-first), integration (PostgreSQL and MinIO containers), system (REST API), stress and fault
-injection. Black-box EP/BVA and white-box CFG/basis-path designs are in `docs/milestone2/`. Test environment: the
-GitHub Actions runner plus Docker Compose locally.
+**Levels and where they live.**
+
+| Level | Location | Purpose | Environment |
+|---|---|---|---|
+| Unit | `tests/unit/<module>/` | module behaviour, written test-first | in-memory fakes for every port |
+| System | `tests/system/` | whole pipeline through `PipelineRun` and the REST API; failure injection; recovery (QR-05); response schema (QR-16) | fakes, FastAPI `TestClient` |
+| Integration | `tests/integration/` (marker `integration`) | real PostgreSQL 16 and MinIO: migrations, repositories, the shared repository contract, tamper detection, races | CI service containers; `docker compose up` locally |
+| Black-box | `tests/blackbox/` plus referenced cases | EP/BVA from the requirements (`docs/milestone2/blackbox-test-design.md`) | fakes |
+| White-box | `tests/whitebox/` | basis paths from CFGs (`whitebox-test-design.md`, `whitebox-test-design-m3.md`) | fakes |
+| Stress and performance | `tests/stress/` | NFR-01 (20 candidates under rate limits), NFR-03 timings | fakes, fake clock where possible |
+
+**Test design techniques.** Test-driven development; equivalence partitioning and boundary value analysis;
+basis-path testing with V(G) computed three ways and checked against Ruff; condition coverage for compound
+predicates; fault injection; contract tests shared by every implementation of a port (LSP); schema validation of API
+responses with `jsonschema`.
+
+**Entry criteria for a test run on a build.** The build passes Ruff and Pylint; migrations apply to an empty
+database; recorded fixtures exist for every external call.
+
+**Exit criteria for a milestone.** Every Must FR has at least one passing automated test traced in the RTM (QR-02);
+coverage of `pipeline/core` at least 60 %; zero open Critical/High defects (QR-06); all CI gates green on the commit
+that is tagged; every failing test either fixed or recorded with a defect issue.
+
+**Data.** Recorded API responses (`tests/fixtures/api/`) and frozen snapshots (`tests/fixtures/snapshots/`); no live
+calls in automated tests. Personal data of real people is not used in tests.
+
+**Records.** Every execution that a report quotes is saved in `docs/records/<milestone>/` with the command, the
+commit and the date (§13). M3 results: `docs/milestone3/test-execution-report.md`.
 
 ## 8. Problem reporting and corrective action
 
@@ -191,12 +224,14 @@ Medium defects block the milestone baseline.
 | Ruff | 0.17.5 | lint, formatting, McCabe complexity |
 | Pylint | 4.1.4 | static analysis |
 | pytest, pytest-asyncio, pytest-cov | 8.4.2, 1.5.0, 7.1.0 | unit, integration, system tests; coverage |
-| GitHub Actions | — | CI quality gates |
-| gitleaks | action v2 | secret scanning of the full history |
-| Docker Compose | — | PostgreSQL 16 and MinIO for integration tests |
+| jsonschema | 4.26.0 | validates API responses against the published OpenAPI schema (QR-16) |
+| GitHub Actions | — | CI quality gates on every push and pull request |
+| gitleaks | action v2 (gitleaks 8.24.3) | secret scanning: the new commits on every push and pull request; the full history on a manual run and every Monday |
+| pre-commit | — | runs `ruff check` and `ruff format --check` before each local commit |
+| Docker Compose | — | PostgreSQL 16 and MinIO (image pinned by digest) for integration tests |
 
 Techniques: test-driven development, Fagan inspection, equivalence partitioning and boundary value analysis,
-basis-path testing from control-flow graphs, GQM (M4), fault injection.
+basis-path testing from control-flow graphs, GQM, fault injection, contract tests, schema validation.
 
 ## 10. Code control
 
@@ -209,27 +244,56 @@ basis-path testing from control-flow graphs, GQM (M4), fault injection.
 - Database schema changes are numbered migrations (`migrations/NNN_*.sql`) versioned with the code.
 - Details and the audit checklist: `docs/milestone2/scm.md`.
 
-## 11. Media control (outline)
+## 11. Media control
 
-Repository on GitHub with branch protection; recorded API fixtures under `tests/fixtures/`; documents under `docs/`.
+| Item | Medium and protection |
+|---|---|
+| Source, tests, migrations, documents | Git repository on GitHub; `main` protected (§10); every developer has a full clone, so the history exists in several places |
+| Baselines | annotated tags (`m2-baseline`, `m3-baseline`), never moved |
+| Recorded API fixtures and frozen snapshots for tests | `tests/fixtures/`, versioned with the code |
+| Test and analysis records | `docs/records/`, versioned with the code |
+| CI logs and coverage artifacts | GitHub Actions, kept 90 days; the parts a report relies on are copied to `docs/records/` |
+| Secrets (API tokens, database passwords) | never in the repository: environment variables only (`.env` is ignored by Git; `.env.example` holds placeholders); checked by gitleaks |
+| Candidate data in a running system | PostgreSQL and MinIO volumes of the deployment; deleted on request (FR-16) and after the demo |
 
-## 12. Supplier control (outline)
+## 12. Supplier control
 
-Third-party code only through pinned versions in `pyproject.toml`; external APIs (GitHub, Codeforces, LeetCode,
-Anthropic) are suppliers whose terms and rate limits are recorded in the risk register.
+| Supplier | Control |
+|---|---|
+| Python packages | exact versions pinned in `pyproject.toml`; a version change is a reviewed pull request that must pass CI (pytest was pinned to 8.4.2 after 9.2 crashed internally) |
+| UI packages | `ui/package-lock.json` committed |
+| Container images | PostgreSQL `postgres:16`; MinIO pinned by digest after `minio/minio` disappeared from Docker Hub (risk R-06) |
+| GitHub, Codeforces, LeetCode APIs | official endpoints only (NFR-08, CI check); per-source rate limits that respect each API's terms (Codeforces 2 s); recorded fixtures for tests; a token from the environment for GitHub (risk R-01) |
+| Anthropic API (optional) | used only when `ANTHROPIC_API_KEY` is set; the default and every test use the deterministic `RuleBasedClaimProvider`; claims are stored per run so replay never calls the API again (risk R-02) |
+| GitHub Actions and actions used | pinned to major versions (`actions/checkout@v4`, `gitleaks/gitleaks-action@v2`) |
 
-## 13. Records collection, maintenance and retention (outline)
+## 13. Records collection, maintenance and retention
 
-CI logs and coverage artifacts kept by GitHub Actions for 90 days and copied to `docs/records/` at each milestone.
+| Record | Where | Retention |
+|---|---|---|
+| Tool outputs quoted by a report (test runs, coverage, Ruff, Pylint, complexity, performance, red runs, CI extracts, secret scan) | `docs/records/m2/`, `docs/records/m3/` | permanent (versioned) |
+| Defects and their CAPA | GitHub issues labelled `defect`, plus the register in each SE431 report | permanent |
+| Reviews | pull request reviews and comments on GitHub | permanent |
+| Inspection package and baseline | `docs/milestone2/inspection-report.md`, `docs/records/m2/inspection-baseline.sha256` | permanent |
+| GQM data | `docs/records/m3/gqm-metrics.json` (`tools/gqm_metrics.py`) | permanent |
+| CI logs and coverage artifacts | GitHub Actions | 90 days; copied as above when a report relies on them |
+| AI usage | `docs/ai-usage-log.md` | permanent |
 
-## 14. Training (outline)
+Every record file starts with the command, the commit and the date it was produced, and records are produced again
+after the last change before a submission.
 
-Short internal sessions before M2 (Fagan roles, reading Ruff and Pylint output) and before M3 (EP/BVA, basis path).
+## 14. Training
+
+The plan was short internal sessions before M2 (Fagan roles, reading Ruff and Pylint output) and before M3 (EP/BVA,
+basis path). No separate sessions are recorded. Each technique was learned by applying it to a member's own module,
+with review by another member: Fagan roles in the M2 inspection, EP/BVA in the black-box design, basis-path testing
+in both white-box designs, GQM and the SCM audit at M3. Course material and the documents in §2 are the reference.
+Each member prepares to explain their own modules and quality work for the individual Q&A.
 
 ## 15. Risk management
 
-The risk register is maintained in the SE431 milestone report (M1 §7, M2 risk register section) and updated at
-every milestone with status, mitigation evidence and residual risk.
+The risk register is maintained in the SE431 milestone report (M1 §7, M2 §5, M3 §5) and updated at every milestone
+with status, mitigation evidence and residual risk.
 
 | Step | Practice |
 |---|---|
@@ -239,9 +303,25 @@ every milestone with status, mitigation evidence and residual risk.
 | Monitor | Status and residual exposure re-rated at each milestone; closed risks stay in the register with their evidence |
 | Escalate | A risk rated H/H, or one that threatens a milestone deliverable, is raised with the instructor |
 
-## 16. Glossary (outline)
+## 16. Glossary
 
-OSINT, snapshot, evidence node, claim, verdict, match signal, link confidence, CAPA, RTM, GQM, EP, BVA, V(G).
+| Term | Meaning |
+|---|---|
+| OSINT | Open-source intelligence: information from public sources |
+| Snapshot | A raw API response frozen with its SHA-256 hash, the basis of every later result |
+| Evidence node | One fact extracted from a snapshot (a skill, a repository, an achievement), with the JSON locator it came from |
+| Claim | A statement extracted from the resume (skill, years, rating, solved count) |
+| Verdict | supported, partially supported or unsupported, with the evidence node ids behind it |
+| Match signal | One reason two accounts may belong to the same person (name, email, cross-link, handle) |
+| Link confidence | The combined strength of the match signals; an account is linked when it reaches the threshold |
+| Replay | Recomputing a finished run from its stored snapshots and claims, with no network |
+| Resume | Finishing a run that stopped after its snapshots were frozen, from those snapshots only |
+| CAPA | Corrective and preventive action |
+| RTM | Requirements traceability matrix |
+| GQM | Goal, Question, Metric |
+| EP, BVA | Equivalence partitioning, boundary value analysis |
+| CFG, V(G) | Control flow graph; McCabe cyclomatic complexity |
+| LSP | Liskov substitution principle; checked by contract tests shared by every implementation of a port |
 
 ## 17. SQAP change procedure and history
 

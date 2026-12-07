@@ -7,7 +7,7 @@ This audit runs the checklist in `docs/milestone2/scm.md` §7 against the real r
 the open M3 pull requests. Every result below can be reproduced with the command shown. GitHub data was read with
 the `gh` CLI. Aggregate numbers are in `docs/records/m3/gqm-metrics.json`.
 
-It must be run again on the `m3-baseline` commit once the M3 pull requests are merged (§4).
+It was run again on 2026-12-07 on the final build, before the final pull request was merged (§5).
 
 ## 1. Repository controls in force
 
@@ -21,7 +21,7 @@ It must be run again on the `m3-baseline` commit once the M3 pull requests are m
 | Applies to administrators | Yes | Yes |
 | Force pushes / branch deletion on `main` | Not allowed | Yes |
 | Merge methods | Merge commit only; squash and rebase disabled | Yes |
-| Secret scanning | `gitleaks` step over the full history in every CI run | Yes |
+| Secret scanning | `gitleaks` step in every CI run. Corrected at the re-run (SCM-06): on push and pull-request events it scans only the new commits; a manual run and a weekly scheduled run scan the full history | Yes, since SCM-06 |
 
 ## 2. Checklist results
 
@@ -55,3 +55,28 @@ python tools/gqm_metrics.py > docs/records/m3/gqm-metrics.json # C2, C3, review 
 gh run list --commit $(git rev-parse origin/main) --json conclusion   # C5: must be success before tagging
 git tag -a m3-baseline -m "Milestone 3 baseline" origin/main && git push origin m3-baseline
 ```
+
+## 5. Re-run on the final build (2026-12-07)
+
+Run against `origin/main` at `6efeab1` (after PR #88) and the final pull request from `chore/m3-final-integration`
+at `ee6582a`, which integrates #76, #79, #84 and the remaining M3 work. GitHub data: `docs/records/m3/gqm-metrics.json`
+(collected again the same day).
+
+| # | Result at the re-run |
+|---|---|
+| C1 | **Met since 2026-11-20.** `git log --first-parent --no-merges m2-baseline..origin/main` lists only the four M2 pushes of 2026-11-19/20. All 16 PRs merged since protection had an approval from someone other than the author. 11 of them were also merged by a non-author; #83, #85, #86, #87 (Zain Jamshaid) and #88 (Ilsa Maryam) were merged by their author after a teammate's approval, which branch protection allows. The earlier sentence "9 of 9 … non-author merger" was true for #69–#78 only. |
+| C2 | **Met.** 54 of 54 merged PRs have a two-parent merge commit. |
+| C3 | **Met.** 5 of 5 M3 feature branches start with a test-only commit (#81, #82, #83, #84, #88). In the final pull request every fix starts with a test-only commit whose failing result is recorded in `docs/records/m3/red-runs.txt` (INS-10, QR-16, QR-05, VV-AN-04). |
+| C4 | **Met after a correction.** The check assumed the CI step scans the full history. The CI log shows that on push and pull-request events `gitleaks-action` passes a `--log-opts` range with only the new commits. Commits made before the CI fix (#72) had therefore never been scanned. Corrective action: `workflow_dispatch` and a weekly `schedule` trigger, on which the action scans everything. The first such run (47857788604) scanned 109 commits, no leaks (`docs/records/m3/secret-scan-full-history.txt`). |
+| C5 | **Pending the merge.** The final build is green in CI (run 47859890595: all gates, 839 tests). `m3-baseline` is tagged on the merge commit of the final pull request once its own CI run is green, and the run is linked in the SE423 M3 report. |
+| C6 | **Met.** CI applied migrations 001–003 to an empty PostgreSQL 16 database in run 47859890595. |
+
+| ID | Status at the re-run |
+|---|---|
+| SCM-01 | Closed: corrective action verified (C1) |
+| SCM-02 | Open until the merge; `m3-baseline` is tagged only on a green merge commit |
+| SCM-03 | Closed: #57 closed with a reference to #72; #59, #60, #62 close with the final pull request |
+| SCM-04 | Closed: #76 and #79 are merged through the final pull request |
+| SCM-05 | **Open**: "Automatically delete head branches" is still off; it needs the repository owner to switch it on in Settings |
+| SCM-06 (new, Low) | Secret scan covered only new commits, so the SQAP and this audit overstated the control. Closed: full-history scan added and passed (C4) |
+| SCM-07 (new, Low) | SQAP §6.1 requires a linked issue (`Closes #n`) on every pull request. Of the 16 PRs merged since protection, 2 close an issue (#77 → #49, #81 → #80). Command: `gh pr list --state merged --json number,closingIssuesReferences`. Corrective action: the final pull request closes the issues it resolves (#48, #59, #60, #62, #89–#92). Preventive action: reviewers check the template's "linked issue" item before approving. Open: compliance can only be shown on later pull requests |
