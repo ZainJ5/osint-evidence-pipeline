@@ -1,57 +1,28 @@
-"""Shared contract that every Repository implementation must satisfy (LSP).
-Any class inheriting from pipeline.core.ports.Repository must pass every case
-here. New implementations (e.g. Postgres) are added to the `repository`
-fixture's params and must pass unchanged.
-"""
+"""The in-memory repository passes the shared Repository contract (LSP); PostgreSQL runs the same cases in
+`tests/integration/test_repository_contract_postgres.py`."""
 
-from dataclasses import dataclass
+import dataclasses
 
 import pytest
 
-from pipeline.adapters.fakes import InMemoryRepository
+from pipeline.adapters.fakes import InMemoryRepository, in_memory_repositories
+from pipeline.adapters.postgres import TABLES
+from tests.repository_contract import InsertOnlyRepositoryContract, UpsertRepositoryContract
 
 
-@dataclass(frozen=True)
-class _Thing:
-    id: str
-    label: str
-    tag: str
-
-
-def _make(id_: str, label: str = "x", tag: str = "a") -> _Thing:
-    return _Thing(id=id_, label=label, tag=tag)
-
-
-@pytest.fixture(params=["in_memory"])
-def repository(request):
-    if request.param == "in_memory":
+class TestInMemoryInsertOnlyRepository(InsertOnlyRepositoryContract):
+    @pytest.fixture
+    def repository(self):
         return InMemoryRepository()
-    raise NotImplementedError(request.param)
 
 
-class TestRepositoryContract:
-    def test_get_returns_none_for_unknown_id(self, repository):
-        assert repository.get("nope") is None
+class TestInMemoryUpsertRepository(UpsertRepositoryContract):
+    @pytest.fixture
+    def repository(self):
+        return InMemoryRepository(upsert=True)
 
-    def test_add_then_get_returns_the_item(self, repository):
-        item = _make("1")
-        repository.add(item)
-        assert repository.get("1") == item
 
-    def test_add_is_idempotent_for_same_item(self, repository):
-        item = _make("1")
-        repository.add(item)
-        repository.add(item)
-        assert repository.list_by() == [item]
-
-    def test_list_by_with_no_filters_returns_all(self, repository):
-        a, b = _make("1", tag="x"), _make("2", tag="y")
-        repository.add(a)
-        repository.add(b)
-        assert set(repository.list_by()) == {a, b}
-
-    def test_list_by_filters_by_attribute(self, repository):
-        a, b = _make("1", tag="x"), _make("2", tag="y")
-        repository.add(a)
-        repository.add(b)
-        assert repository.list_by(tag="x") == [a]
+def test_in_memory_repositories_use_the_same_mode_as_their_postgres_table():
+    repos = in_memory_repositories()
+    for field in dataclasses.fields(repos):
+        assert getattr(repos, field.name).upsert is TABLES[field.name].upsert, field.name
