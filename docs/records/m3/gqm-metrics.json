@@ -1,0 +1,59 @@
+{
+  "collected_at": "2026-12-06T21:39:23+05:00",
+  "defects": {
+    "total": 19,
+    "by_origin": {
+      "ci": 1,
+      "review": 2,
+      "blackbox": 4,
+      "inspection": 12
+    },
+    "by_severity": {
+      "high": 3,
+      "low": 10,
+      "medium": 6
+    },
+    "open": [
+      48,
+      57
+    ],
+    "closed": 17,
+    "mean_days_to_close": 0.0
+  },
+  "pull_requests": {
+    "total": 58,
+    "merged": 47,
+    "merged_with_non_author_approval": 9,
+    "merged_by_non_author": 9,
+    "merged_as_merge_commit": 47,
+    "per_author": {
+      "ZainJ5": 49,
+      "RabbinBatool210": 4,
+      "ilsamaryamkhan": 5
+    }
+  },
+  "ci": {
+    "completed_runs": 200,
+    "success_rate": 0.535,
+    "by_conclusion": {
+      "success": 107,
+      "failure": 93
+    },
+    "main_push_runs": 55,
+    "main_push_success_rate": 0.164
+  },
+  "m3_branches_test_first": {
+    "#81 feature/m3-s1-repository-map": {
+      "first_commit": "Add failing test for S1: repository lookup by type",
+      "tests_only": true
+    },
+    "#82 feature/m3-repository-contract": {
+      "first_commit": "Add shared repository contract test (LSP): parametric over implementa\u2026",
+      "tests_only": true
+    },
+    "#83 feature/m3-rate-limiter-event-loops": {
+      "first_commit": "Add failing test for rate limiter reuse across event loops",
+      "tests_only": true
+    }
+  }
+}
