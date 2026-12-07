@@ -114,8 +114,8 @@ class PipelineRun:
         embedder: Embedder | None = None,
         config: RunConfig | None = None,
         scoring: ScoringStrategy | None = None,
-        matcher: RequirementMatcher | None = None,  # S2: injectable, defaults to the standard matcher
-        verifier: ClaimVerifier | None = None,  # S2: injectable, defaults to the standard rules
+        matcher: RequirementMatcher | None = None,  # injectable, defaults to the standard matcher
+        verifier: ClaimVerifier | None = None,      # injectable, defaults to the standard rules
     ):
         self._repos = repos
         self._http = http

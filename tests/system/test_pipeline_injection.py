@@ -1,11 +1,11 @@
 from pipeline.adapters.fakes import (
     FakeHttpClient,
-    FakeLLMProvider,
     HashingEmbedder,
     InMemoryBlobStore,
     in_memory_eraser,
     in_memory_repositories,
 )
+from pipeline.adapters.rule_claims import RuleBasedClaimProvider
 from pipeline.core.inputs import RunConfig
 from pipeline.core.matching.matcher import RequirementMatcher
 from pipeline.core.matching.normalizer import SkillNormalizer
@@ -42,7 +42,7 @@ def _pipeline(**injected):
         repos,
         blobs,
         FakeHttpClient(fixture_routes()),
-        FakeLLMProvider(),
+        RuleBasedClaimProvider(),
         in_memory_eraser(repos, blobs),
         HashingEmbedder(),
         RunConfig(min_interval_seconds=0.0),
