@@ -129,3 +129,17 @@ def test_constructor_boundaries(max_concurrent, min_interval, valid):
     else:
         with pytest.raises(ValidationError):
             RateLimiter(max_concurrent=max_concurrent, min_interval=min_interval)
+
+
+def test_limiter_can_be_reused_across_event_loops():
+    limiter = RateLimiter(max_concurrent=1, min_interval=0.0)
+
+    async def burst():
+        async def one():
+            async with limiter:
+                await asyncio.sleep(0)
+
+        await asyncio.gather(*(one() for _ in range(3)))
+
+    asyncio.run(burst())
+    asyncio.run(burst())
