@@ -17,7 +17,7 @@ from pipeline.core.intake import extract_links
 from pipeline.core.log import log_event
 from pipeline.core.matching.matcher import RequirementMatcher
 from pipeline.core.matching.normalizer import SkillNormalizer
-from pipeline.core.models import (  # S1: added AccountLink, EvidenceNode, Verdict
+from pipeline.core.models import (
     AccountLink,
     CandidateProfile,
     CandidateRecord,
@@ -114,9 +114,10 @@ class PipelineRun:
         embedder: Embedder | None = None,
         config: RunConfig | None = None,
         scoring: ScoringStrategy | None = None,
-        matcher: RequirementMatcher | None = None,  # S2: injectable, defaults to the standard matcher
-        verifier: ClaimVerifier | None = None,  # S2: injectable, defaults to the standard rules
+        matcher: RequirementMatcher | None = None,
+        verifier: ClaimVerifier | None = None,
     ):
+        """Optional collaborators default to the standard ones; tests and other strategies inject their own."""
         self._repos = repos
         self._http = http
         self._eraser = eraser
@@ -131,7 +132,7 @@ class PipelineRun:
         self._claims = ClaimExtractor(llm)
         self._verifier = verifier or ClaimVerifier(default_rules(normalizer))
         self._calculator = ScoreCalculator(scoring or WeightedEvidenceScoring())
-        # S1: explicit type -> repository map, replaces the type-name string switch
+        # Where each result type is stored; an unregistered type raises instead of being guessed from its name.
         self._result_repos = {
             EvidenceNode: repos.evidence_nodes,
             AccountLink: repos.source_accounts,
@@ -269,7 +270,7 @@ class PipelineRun:
         stages.done("score", total=report.total)
         if persist:
             for item in [*nodes, *profile.links, *claims, *verdicts, report]:
-                self._repository_for_type(type(item)).add(item)  # S1: lookup by class
+                self._repository_for_type(type(item)).add(item)
         return report, nodes
 
     def _resolve(self, stages: _Stages, record: CandidateRecord, nodes: list) -> tuple[CandidateProfile, list]:
@@ -302,7 +303,7 @@ class PipelineRun:
                 log_event(log, "profile_skipped", logging.WARNING, run_id=run.id, source=snapshot.source, code=exc.code)
         return accounts
 
-    def _repository_for_type(self, cls: type) -> Repository:  # S1: replaces _repository_for
+    def _repository_for_type(self, cls: type) -> Repository:
         try:
             return self._result_repos[cls]
         except KeyError as exc:
