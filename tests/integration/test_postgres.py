@@ -134,8 +134,12 @@ def test_eraser_keeps_a_key_shared_with_another_candidate_before_ins10(database,
     candidate, _, snapshot, _ = seed(repos, uid)
     other_candidate, _, other_snapshot, _ = seed(repos, uid)
     legacy_key = f"snapshots/github/{snapshot.sha256}"
-    repos["snapshots"].add(dataclasses.replace(snapshot, id=uid("legacy"), object_key=legacy_key))
-    repos["snapshots"].add(dataclasses.replace(other_snapshot, id=uid("legacy"), object_key=legacy_key))
+    repos["snapshots"].add(
+        dataclasses.replace(snapshot, id=uid("legacy"), endpoint="github/user", object_key=legacy_key)
+    )
+    repos["snapshots"].add(
+        dataclasses.replace(other_snapshot, id=uid("legacy"), endpoint="github/user", object_key=legacy_key)
+    )
     blobs.put(legacy_key, b"[]")
 
     PostgresEraser(database, blobs).delete_candidate(candidate.id)
