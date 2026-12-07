@@ -39,9 +39,9 @@ It was run again on 2026-12-07 on the final build, before the final pull request
 | ID | Sev. | Finding | Corrective action | Owner | Status |
 |---|---|---|---|---|---|
 | SCM-01 | Medium | 4 direct pushes to `main` and 38 self-merged, unreviewed PRs during M2 (C1). Contribution history for M2 is weaker than SQAP §10 requires. | Branch protection with admins included (done by 2026-11-22). The audit is re-run at `m3-baseline`. The M2 history is reported as it is, not rewritten. | Zain Jamshaid | Corrective action verified (9/9 since) |
-| SCM-02 | Medium | `m2-baseline` tags a commit with red CI (C5) | Tag `m3-baseline` only on a `main` commit whose CI run is green; record the run URL in the SE423 M3 report | Zain Jamshaid (M3 integrator) | Open, done at M3 tag time |
-| SCM-03 | Low | Issue records out of date: #57 fixed by PR #72 but open; #58 (CODEOWNERS, templates) done in PR #74 but open; #59–#62 describe M2 documents later corrected by PRs #70, #71, #75 | Close each issue with a comment linking the PR that resolved it | Assignees: Rabbin Batool (#57, #59), Zain Jamshaid (#58, #60, #61), Ilsa Maryam (#62) | Open |
-| SCM-04 | Low | M2 PRs #76 (remove fake LLM provider) and #79 (AI usage log) open since 2026-11-22 | Review and merge, or close with a reason, before `m3-baseline` | Zain Jamshaid (author), reviewers | Open |
+| SCM-02 | Medium | `m2-baseline` tags a commit with red CI (C5) | Tag `m3-baseline` only on a `main` commit whose CI run is green; record the run URL in the SE423 M3 report | Zain Jamshaid (M3 integrator) | Closed (§5, C5) |
+| SCM-03 | Low | Issue records out of date: #57 fixed by PR #72 but open; #58 (CODEOWNERS, templates) done in PR #74 but open; #59–#62 describe M2 documents later corrected by PRs #70, #71, #75 | Close each issue with a comment linking the PR that resolved it | Assignees: Rabbin Batool (#57, #59), Zain Jamshaid (#58, #60, #61), Ilsa Maryam (#62) | Closed (§5) |
+| SCM-04 | Low | M2 PRs #76 (remove fake LLM provider) and #79 (AI usage log) open since 2026-11-22 | Review and merge, or close with a reason, before `m3-baseline` | Zain Jamshaid (author), reviewers | Closed (§5) |
 | SCM-05 | Low | `delete_branch_on_merge` is off, so 19 merged `feature/m2-*` branches remain (37 remote branches in total) | Enable the setting; keep tags as the baselines | Zain Jamshaid | Open |
 
 ## 4. Re-run at `m3-baseline`
@@ -68,15 +68,15 @@ at `ee6582a`, which integrates #76, #79, #84, #94 and the remaining M3 work (fin
 | C2 | **Met.** 54 of 54 merged PRs have a two-parent merge commit. |
 | C3 | **Met.** 5 of 5 M3 feature branches start with a test-only commit (#81, #82, #83, #84, #88). In the final pull request every fix starts with a test-only commit whose failing result is recorded in `docs/records/m3/red-runs.txt` (INS-10, QR-16, QR-05, VV-AN-04). |
 | C4 | **Met after a correction.** The check assumed the CI step scans the full history. The CI log shows that on push and pull-request events `gitleaks-action` passes a `--log-opts` range with only the new commits. Commits made before the CI fix (#72) had therefore never been scanned. Corrective action: `workflow_dispatch` and a weekly `schedule` trigger, on which the action scans everything. The first such run (47857788604) scanned 109 commits, no leaks (`docs/records/m3/secret-scan-full-history.txt`). |
-| C5 | **Pending the merge.** The final build is green in CI (run 47859890595: all gates, 839 tests). `m3-baseline` is tagged on the merge commit of the final pull request once its own CI run is green, and the run is linked in the SE423 M3 report. |
+| C5 | **Met.** `m3-baseline` tags `d64b6f0`, the merge commit of #95, and was made after that commit's CI run [47865994193](https://github.com/ZainJ5/osint-evidence-pipeline/actions/runs/47865994193) passed (all gates, 839 tests, 99.06 % line coverage). The final build was also green before the merge (run 47859890595). |
 | C6 | **Met.** CI applied migrations 001–003 to an empty PostgreSQL 16 database in run 47859890595. |
 
 | ID | Status at the re-run |
 |---|---|
 | SCM-01 | Closed: corrective action verified (C1) |
-| SCM-02 | Open until the merge; `m3-baseline` is tagged only on a green merge commit |
+| SCM-02 | Closed: `m3-baseline` tags a merge commit whose CI run is green (C5) |
 | SCM-03 | Closed: #57 closed with a reference to #72; #59, #60, #62 close with the final pull request |
-| SCM-04 | Closed: #76 and #79 are merged through the final pull request |
+| SCM-04 | Closed: #76 is marked merged through the final pull request. #79's only commit (`0d5c9ff`) is in `m3-baseline` through it; the PR has no remaining diff |
 | SCM-05 | **Open**: "Automatically delete head branches" is still off; it needs the repository owner to switch it on in Settings |
 | SCM-06 (new, Low) | Secret scan covered only new commits, so the SQAP and this audit overstated the control. Closed: full-history scan added and passed (C4) |
 | SCM-07 (new, Low) | SQAP §6.1 requires a linked issue (`Closes #n`) on every pull request. Of the 16 PRs merged since protection, 2 close an issue (#77 → #49, #81 → #80). Command: `gh pr list --state merged --json number,closingIssuesReferences`. Corrective action: the final pull request closes the issues it resolves (#48, #59, #60, #62, #89–#92). Preventive action: reviewers check the template's "linked issue" item before approving. Open: compliance can only be shown on later pull requests |

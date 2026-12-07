@@ -8,7 +8,8 @@ This document is the entry point for the Milestone 3 quality work. It holds RTM 
 register, risk register v3 and the final audit. Each other rubric deliverable has its own document, linked in §1.
 Every quality activity was applied to the final build described in
 [`SE423_M3_report.md`](SE423_M3_report.md): `main` plus the M3 pull requests, integrated in the final pull request
-from `chore/m3-final-integration`, which becomes `m3-baseline` when it is merged.
+from `chore/m3-final-integration`. That pull request (#95) was merged on 2026-12-07 and its merge commit (`d64b6f0`)
+is tagged `m3-baseline`.
 
 ## 1. Roles and deliverables for Milestone 3
 
@@ -187,9 +188,9 @@ The audit in [`scm-audit.md`](scm-audit.md) was re-run on 2026-12-07 (§5 of tha
 | ID | Finding | Status | Evidence |
 |---|---|---|---|
 | SCM-01 | Direct pushes and unreviewed PRs during M2 | Closed: no direct push since 2026-11-20; every PR merged since protection had a non-author approval | `git log --first-parent`, GQM data |
-| SCM-02 | `m2-baseline` tags a red commit | Open until the final PR is merged: `m3-baseline` is tagged on its merge commit once that commit's CI run is green, and the run is linked in the SE423 M3 report | — |
+| SCM-02 | `m2-baseline` tags a red commit | Closed: `m3-baseline` tags the merge commit of #95 (`d64b6f0`), tagged after that commit's CI run passed; the run is linked in the SE423 M3 report §5 | CI run 47865994193 |
 | SCM-03 | Issue records out of date (#57–#62) | Closed: #57 closed with its PR; #58 and #61 closed; #59, #60 and #62 close with the final PR | `gh issue list` |
-| SCM-04 | M2 PRs #76 and #79 open | Closed: both heads are merged through the final PR, so GitHub marks them merged | final PR |
+| SCM-04 | M2 PRs #76 and #79 open | Closed: #76 is marked merged through the final PR. #79's only commit (`0d5c9ff`) is in `m3-baseline` through the final PR; the PR has no remaining diff | final PR |
 | SCM-05 | Merged branches are not deleted automatically | **Open**: the repository setting "Automatically delete head branches" must be switched on by the owner in Settings | — |
 | SCM-06 (new) | The secret scan covered only new commits, not the full history the SQAP claimed | Closed: manual and weekly full-history scans added; first run scanned 109 commits, no leaks | `secret-scan-full-history.txt` |
 | SCM-07 (new) | Only 2 of 16 PRs merged since protection close a linked issue (SQAP §6.1) | Open: the final PR closes its issues; reviewers check the template item from now on | `gh pr list --json closingIssuesReferences` |
@@ -219,10 +220,11 @@ commits. A manual and a weekly full-history scan were added to the workflow, and
 
 ## 7. What remains before submission
 
-1. Rabbin Batool and Ilsa Maryam review and approve the final pull request (required code-owner approvals).
-2. Merge it; tag `m3-baseline` on the merge commit after its CI run is green; link the run in the SE423 M3 report.
-3. Switch on "Automatically delete head branches" in the repository settings (SCM-05).
-4. Hold the inspection meeting with the paired team's inspector, or record in the inspection report that it was not
+Done on 2026-12-07: both code owners approved the final pull request (#95), it was merged, and `m3-baseline` was
+tagged on its merge commit after that commit's CI run passed. Remaining:
+
+1. Switch on "Automatically delete head branches" in the repository settings (SCM-05).
+2. Hold the inspection meeting with the paired team's inspector, or record in the inspection report that it was not
    held (X6, X7).
-5. Each member reviews the AI usage log rows for their own work and prepares to explain their modules.
-6. Peer evaluations, presentation roles and slides.
+3. Each member reviews the AI usage log rows for their own work and prepares to explain their modules.
+4. Peer evaluations, presentation roles and slides.
