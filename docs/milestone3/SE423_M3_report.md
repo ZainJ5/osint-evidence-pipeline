@@ -12,7 +12,7 @@ This report records what changed at M3 and the final evidence, and refers back t
 
 **How the numbers were measured.** All figures come from tool output, not estimates. They were measured on the
 final build: the final pull request from `chore/m3-final-integration` at `ee6582a`, which is `main` (with #81–#83 and
-#85–#88 merged) plus #76, #79, #84, the failure-injection branch and the remaining M3 fixes. Local runs: Windows 11,
+#85–#88 merged) plus #76, #79, #84, #94 (failure injection) and the remaining M3 fixes. Local runs: Windows 11,
 Python 3.11. The integration tests ran in CI against PostgreSQL 16 and MinIO (run
 [47859890595](https://github.com/ZainJ5/osint-evidence-pipeline/actions/runs/47859890595)). Raw outputs:
 `docs/records/m3/`. The CI run of the `m3-baseline` commit is linked in §5 when the tag is made.
@@ -398,8 +398,8 @@ The demo runs the `m3-baseline` build with the script in `docs/milestone3/demo.m
 | Rabbin Batool | Snapshots, replay, deletion, API, CI | PR #82 repository contract |
 | Ilsa Maryam | UI, identity resolution, claim verification, scoring | PR #81 S1, PR #88 S2, failure injection |
 
-Merged to `main` through their own PRs: #81, #82, #83, #85, #86, #87, #88. Merged through the final PR: #76, #79, #84,
-Ilsa Maryam's failure-injection branch and the fixes listed in §2.3. Several items planned for Rabbin Batool (INS-10,
+Merged to `main` through their own PRs: #81, #82, #83, #85, #86, #87, #88. Merged through the final PR (#95): #76, #79, #84,
+#94 (Ilsa Maryam's failure injection) and the fixes listed in §2.3. Several items planned for Rabbin Batool (INS-10,
 QR-16) were done by Zain Jamshaid in the final PR; Rabbin Batool reviews them as code owner of the persistence and
 API code.
 

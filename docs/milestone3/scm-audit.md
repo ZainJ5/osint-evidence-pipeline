@@ -59,7 +59,7 @@ git tag -a m3-baseline -m "Milestone 3 baseline" origin/main && git push origin 
 ## 5. Re-run on the final build (2026-12-07)
 
 Run against `origin/main` at `6efeab1` (after PR #88) and the final pull request from `chore/m3-final-integration`
-at `ee6582a`, which integrates #76, #79, #84 and the remaining M3 work. GitHub data: `docs/records/m3/gqm-metrics.json`
+at `ee6582a`, which integrates #76, #79, #84, #94 and the remaining M3 work (final pull request #95). GitHub data: `docs/records/m3/gqm-metrics.json`
 (collected again the same day).
 
 | # | Result at the re-run |
