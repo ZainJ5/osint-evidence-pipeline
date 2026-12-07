@@ -58,14 +58,20 @@ class InMemoryBlobStore(BlobStore):
 
 
 class InMemoryRepository(Repository):
-    """Stores frozen dataclasses by their `id` attribute (or a key function)."""
+    """Stores frozen dataclasses by their `id` attribute (or a key function).
 
-    def __init__(self, key=lambda item: item.id):
+    Insert-only like the PostgreSQL tables: re-adding an id keeps the stored item, unless `upsert` (runs only).
+    """
+
+    def __init__(self, key=lambda item: item.id, upsert: bool = False):
         self._items: dict[str, object] = {}
         self._key = key
+        self.upsert = upsert
 
     def add(self, item) -> None:
-        self._items[self._key(item)] = item
+        key = self._key(item)
+        if self.upsert or key not in self._items:
+            self._items[key] = item
 
     def get(self, item_id: str):
         return self._items.get(item_id)
@@ -127,7 +133,7 @@ def in_memory_repositories():
     return Repositories(
         candidates=InMemoryRepository(),
         job_requirements=InMemoryRepository(),
-        runs=InMemoryRepository(),
+        runs=InMemoryRepository(upsert=True),
         source_accounts=InMemoryRepository(key=lambda a: f"{a.run_id}:{a.source}:{a.handle}"),
         snapshots=InMemoryRepository(),
         evidence_nodes=InMemoryRepository(),
