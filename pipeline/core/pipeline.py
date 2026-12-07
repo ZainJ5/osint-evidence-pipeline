@@ -114,6 +114,8 @@ class PipelineRun:
         embedder: Embedder | None = None,
         config: RunConfig | None = None,
         scoring: ScoringStrategy | None = None,
+        matcher: RequirementMatcher | None = None,  # injectable, defaults to the standard matcher
+        verifier: ClaimVerifier | None = None,  # injectable, defaults to the standard rules
     ):
         self._repos = repos
         self._http = http
@@ -125,9 +127,9 @@ class PipelineRun:
         self._extractor = EvidenceExtractor(self._store, default_parsers(), self._config.extraction_workers)
         # One runner for the lifetime of the pipeline, so concurrent runs share one rate limiter per source (INS-01).
         self._runner = CollectionRunner(CollectorFactory, http, self._config)
-        self._matcher = RequirementMatcher(normalizer, embedder)
+        self._matcher = matcher or RequirementMatcher(normalizer, embedder)
         self._claims = ClaimExtractor(llm)
-        self._verifier = ClaimVerifier(default_rules(normalizer))
+        self._verifier = verifier or ClaimVerifier(default_rules(normalizer))
         self._calculator = ScoreCalculator(scoring or WeightedEvidenceScoring())
         # S1: explicit type -> repository map, replaces the type-name string switch
         self._result_repos = {
